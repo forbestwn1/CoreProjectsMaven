@@ -62,28 +62,32 @@ public class HAPStoryManagerDesign {
 		return out;
 	}
 	
-	public HAPStoryBuilderResponseNew newStoryDesign(HAPIdBrickType brickTypeId, String builderId, String designId) {
+	public HAPStoryDesign newStoryDesign(HAPIdBrickType brickTypeId, String builderId, String designId) {
 		HAPStoryBuilder storyBuilder = this.getBuilder(builderId);
 		HAPStoryDesign design = new HAPStoryDesign(designId!=null?designId:this.generateId(), brickTypeId, builderId, this.m_changeMan);
-		HAPStoryBuilderResponseNew out = storyBuilder.initDesign(design);
+		design = storyBuilder.initDesign(design);
 	
 		this.setDesign(design);
 		
 		HAPStoryDesignUtilityExport.saveStoryDesign(design, this.getStoryStorageRootPath());
-		return out;
+		return design;
 	}
 	
-	public HAPStoryBuilderResponseBuild designStory(HAPStoryBuilderRequest designRequest) {
+	public HAPStoryDesign designStory(HAPStoryBuilderRequest designRequest) {
 		HAPStoryDesign design = this.getDesign(designRequest.getBrickId());
 		HAPStoryBuilder builder = this.getBuilder(design.getBuilderId());
-		HAPStoryBuilderResponseBuild out = builder.buildStory(design, designRequest);
+		design = builder.buildStory(design, designRequest);
 		
 		this.setDesign(design);
 
 		HAPStoryDesignUtilityExport.saveStoryDesign(design, this.getStoryStorageRootPath());
-		return out;
+		return design;
 	}
 
+	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPStoryDesign storyDesign){
+		return this.getBuilder(storyDesign.getBuilderId()).buildStepsInfo(storyDesign);
+	}
+	
 	public Path getStoryStorageRootPath() {
 		return HAPUtilityFileNio.buildPath(this.m_storyConfigure.getPath());
 	}

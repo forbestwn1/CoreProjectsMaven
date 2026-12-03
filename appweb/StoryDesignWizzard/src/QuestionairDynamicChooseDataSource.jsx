@@ -13,6 +13,8 @@ export default function QuestionairDynamicChooseDataSource({ questionair, onChan
     const designState = useContext(DesignContext);
     const [, forceUpdate] = useState(0);
 
+	var node_COMMONATRIBUTECONSTANT = nosliw.getNodeData("constant.COMMONATRIBUTECONSTANT");
+
     useEffect(() => {
         if (cache.current[questionair.id] == undefined) {
             setGlobalLoading(true);
@@ -39,6 +41,7 @@ export default function QuestionairDynamicChooseDataSource({ questionair, onChan
                     forceUpdate(c => c + 1);
                 })
                 .catch((error) => {
+                    console.log(JSON.stringify(error));
                     setGlobalError('Error, please try again later');
                 })
                 .finally(() => {
@@ -62,9 +65,6 @@ export default function QuestionairDynamicChooseDataSource({ questionair, onChan
         }
     }, []);
 
-
-    var node_COMMONATRIBUTECONSTANT = nosliw.getNodeData("constant.COMMONATRIBUTECONSTANT");
-    var node_COMMONCONSTANT = nosliw.getNodeData("constant.COMMONCONSTANT");
 
     var setSelectedDataSource = function (dataSourceId) {
         questionair.isDirty = true;

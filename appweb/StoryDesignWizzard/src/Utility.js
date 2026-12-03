@@ -22,6 +22,8 @@ export const naviationUtility = function () {
         },
 
         next: function (designState, designDispatch) {
+        	var node_COMMONATRIBUTECONSTANT = nosliw.getNodeData("constant.COMMONATRIBUTECONSTANT");
+        
             setGlobalLoading(true);
             const designSteps = designState.steps;
             const currentStep = designSteps ? designSteps[designState.currentStepUI] : undefined;
@@ -32,14 +34,15 @@ export const naviationUtility = function () {
                 nextStepDesignService(designState.designId, currentStep)
                     .then((response) => {
                         // Handle response
-                        var steps = response.data.data.stepInfo;
-                        var currentStepIndex = response.data.data.currentStep;
+                        var buildResponse = response.data.data;
+                        var steps = buildResponse[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_STEPINFO];
+                        var currentStepIndex = buildResponse[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_CURRENTSTEP];
                         designDispatch(updateDesignGlobal(steps, currentStepIndex));
                     })
                     .catch((error) => {
+                        console.error(JSON.stringify(error));
                         setGlobalError('Error, please try again later');
-                    });
-            }
+                    });            }
             setGlobalLoading(false);
         }
 

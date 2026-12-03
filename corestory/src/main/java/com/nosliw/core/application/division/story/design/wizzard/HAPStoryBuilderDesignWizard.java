@@ -1,5 +1,6 @@
 package com.nosliw.core.application.division.story.design.wizzard;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONObject;
@@ -7,6 +8,7 @@ import org.json.JSONObject;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.core.application.division.story.design.HAPStoryBuilder;
 import com.nosliw.core.application.division.story.design.HAPStoryBuilderRequest;
+import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponse;
 import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponseBuild;
 import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponseNew;
 import com.nosliw.core.application.division.story.design.HAPStoryDesign;
@@ -34,16 +36,14 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 	public String getBuilderId() {    return this.m_builderId;   }
 
 	@Override
-	public HAPStoryBuilderResponseNew initDesign(HAPStoryDesign design) {
+	public HAPStoryDesign initDesign(HAPStoryDesign design) {
 		this.m_wizzardDef.initDesign(design);	
-    	return this.createResultNew(design);
+    	return design;
 	}
 
 	//return all steps
 	@Override
-	public HAPStoryBuilderResponseBuild buildStory(HAPStoryDesign storyDesign, HAPStoryBuilderRequest changeRequest) {
-		HAPStoryBuilderResponseBuild out = null;
-		
+	public HAPStoryDesign buildStory(HAPStoryDesign storyDesign, HAPStoryBuilderRequest changeRequest) {
         switch(changeRequest.getCommand()) {
         case COMMAND_PREVIOUS:
         	
@@ -55,8 +55,6 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
         	
         	//for previous step, roll back changes in step, remove answer
         	storyDesign.rollBackStep();
-        	
-        	out = this.createResultBuild(storyDesign);
         	
         	break;
         
@@ -76,16 +74,28 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
         	//if no previous, create a new step with question
         	this.m_wizzardDef.processNext(storyDesign, nextRequestData);
         	
-        	out = this.createResultBuild(storyDesign);
-        	
         	break;
         }
 		
-		return out;
+		return storyDesign;
 	}
 	
+	@Override
+	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPStoryDesign storyDesign){
+		List<HAPStoryDesignMetadataStep> out = new ArrayList<HAPStoryDesignMetadataStep>();
+		this.buildStepInfo(storyDesign, m_wizzardDef, out);
+		return out;
+	}
+
 	private String getCurrentStepName(HAPStoryDesign storyDesign) {
 		return ((HAPStoryDesignMetadataStepWizard)storyDesign.getCurrentStep().getMetaData()).getStepDefinition().getName();
+	}
+	
+	private HAPStoryBuilderResponse createResponseBuild(HAPStoryDesign storyDesign) {
+		HAPStoryBuilderResponse out = new HAPStoryBuilderResponse(storyDesign.getBrickId());
+		this.buildStepInfo(storyDesign, m_wizzardDef, out.getStepInfos());
+		out.setCurrentSetp(storyDesign.getCurrentStepIndex());
+		return out;
 	}
 	
 	private HAPStoryBuilderResponseBuild createResultBuild(HAPStoryDesign storyDesign) {

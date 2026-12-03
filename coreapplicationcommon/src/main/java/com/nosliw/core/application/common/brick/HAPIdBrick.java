@@ -37,6 +37,10 @@ public class HAPIdBrick extends HAPSerializableImp{
 		this.m_id = id;
 	}
 	
+	public HAPIdBrick(String key) {
+		this.buildObjectByLiterate(key);
+	}
+	
 	public HAPIdBrickType getBrickTypeId() {    return this.m_brickTypeId;     }
 	public void setBrickTypeId(HAPIdBrickType entityTypeId) {    this.m_brickTypeId = entityTypeId;      }
 	

@@ -30,9 +30,9 @@ import com.nosliw.core.application.common.datasource.HAPServiceProfile;
 import com.nosliw.core.application.common.standalone.HAPStandaloneProviderRequest;
 import com.nosliw.core.application.common.standalone.HAPStandaloneResponse;
 import com.nosliw.core.application.division.story.design.HAPStoryBuilderRequest;
-import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponseBuild;
-import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponseNew;
+import com.nosliw.core.application.division.story.design.HAPStoryBuilderResponse;
 import com.nosliw.core.application.division.story.design.HAPStoryDesign;
+import com.nosliw.core.application.division.story.design.HAPStoryDesignMetadataStep;
 import com.nosliw.core.application.division.story.design.HAPStoryManagerDesign;
 import com.nosliw.core.application.division.story.design.standalone.HAPStoryManagerStandalone;
 import com.nosliw.core.application.division.story.service.HAPConfigureStoryDataSource;
@@ -80,7 +80,8 @@ public class HAPAPIStory {
 	@PostMapping("/design/new")
     public String newDesign(@RequestParam String builderId, @RequestParam String brickType, @RequestParam String brickVersion) {
 		logEndpoint("/design/new", "builderId=" + builderId + ", brickType=" + brickType + ", brickVersion=" + brickVersion);
-		HAPStoryBuilderResponseNew newResponse = m_designManager.newStoryDesign(new HAPIdBrickType(brickType, brickVersion), builderId, null);
+		HAPStoryDesign storyDesign = m_designManager.newStoryDesign(new HAPIdBrickType(brickType, brickVersion), builderId, null);
+		HAPStoryBuilderResponse newResponse = this.createResponseBuild(storyDesign);
 		HAPServiceData out = HAPServiceData.createSuccessData(newResponse);
 		logEndpointResult("/design/new", "Success", out);
 	    return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
@@ -90,12 +91,23 @@ public class HAPAPIStory {
     public String buildDesignNext(@RequestBody String requestBody) {
 		logEndpoint("/design/build", "requestBody=" + requestBody);
 		HAPStoryBuilderRequest request = (HAPStoryBuilderRequest)this.m_entityParseService.parseEntityJSONExplicit(new JSONObject(requestBody), HAPStoryBuilderRequest.ENTITYNAMEFORSERIALIZE);
-		HAPStoryBuilderResponseBuild buildResponse = m_designManager.designStory(request);
+		HAPStoryDesign storyDesign = m_designManager.designStory(request);
+		HAPStoryBuilderResponse buildResponse = this.createResponseBuild(storyDesign);
 		HAPServiceData out = HAPServiceData.createSuccessData(buildResponse);
 		logEndpointResult("/design/build", "Success", out);
 		return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
 	}	
 
+	@GetMapping("/design/build/{}")
+    public String getDesignBuild(@PathVariable String id) {
+		logEndpoint("/design/build", "get id=" + id);
+		HAPStoryDesign storyDesign = m_designManager.getDesign(new HAPIdBrick(id));
+		HAPStoryBuilderResponse buildResponse = this.createResponseBuild(storyDesign);
+		HAPServiceData out = HAPServiceData.createSuccessData(buildResponse);
+		logEndpointResult("/design/build", "get Success", out);
+		return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
+	}	
+	
 	@PostMapping("/design/datasource")
     public String queryDataSource() {
 		logEndpoint("/design/datasource", "querying data source");
@@ -172,6 +184,15 @@ public class HAPAPIStory {
 	    return HAPUtilityJson.formatJson(serviceData.toStringValue(HAPSerializationFormat.JSON_FULL));
 	}	
 	
+	private HAPStoryBuilderResponse createResponseBuild(HAPStoryDesign storyDesign) {
+		HAPStoryBuilderResponse out = new HAPStoryBuilderResponse(storyDesign.getBrickId());
+	    for(HAPStoryDesignMetadataStep stepInfo : this.m_designManager.buildStepsInfo(storyDesign)) {
+	    	out.addStepInfo(stepInfo);
+	    }
+		out.setCurrentSetp(storyDesign.getCurrentStepIndex());
+		return out;
+	}
+
 	private HAPIdBrick buildBrickId(String brickType, String brickVersion, String brickId) {
 		return new HAPIdBrick(new HAPIdBrickType(brickType, brickVersion), HAPConstantShared.BRICK_DIVISION_STORY, brickId);
 	}

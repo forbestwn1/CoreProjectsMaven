@@ -20,8 +20,9 @@ export default function Design() {
     var node_COMMONATRIBUTECONSTANT = nosliw.getNodeData("constant.COMMONATRIBUTECONSTANT");
     setGlobalLoading(true);
     newDesignService().then((response) => {
-      designDispatch(newDesign(response.data.data[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSENEW_DESIGNID], response.data.data[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSENEW_STEPINFO]));
+      designDispatch(newDesign(response.data.data[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_DESIGNID], response.data.data[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_STEPINFO]));
     }).catch((error) => {
+      console.error(JSON.stringify(error));
       setGlobalError('Error, please try again later');
     }).finally(() => {
       setGlobalLoading(false);

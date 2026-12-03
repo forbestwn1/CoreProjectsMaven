@@ -15,10 +15,10 @@ import com.nosliw.core.application.common.brick.HAPIdBrick;
 public class HAPStoryBuilderResponseNew extends HAPSerializableImp{
 
 	@HAPAttribute
-	public static final String STEPINFO = "stepInfo";
+	public static final String DESIGNID = "designId";
 
 	@HAPAttribute
-	public static final String DESIGNID = "designId";
+	public static final String STEPINFO = "stepInfo";
 
 	private HAPIdBrick m_designId;
 	
