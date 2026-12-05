@@ -1,0 +1,16 @@
+package com.nosliw.tool.story.definition;
+
+import com.nosliw.common.info.HAPEntityInfo;
+
+//access element that attached to entity (command, event, variable, constant, dataexpression)
+public abstract class HAPStoryElementAccessory extends HAPStoryElementImpWithEntityInfo{
+
+	public HAPStoryElementAccessory(HAPStoryIdElementType elementType) {
+		super(elementType);
+	}
+
+	public HAPStoryElementAccessory(HAPStoryIdElementType elementType, HAPEntityInfo entityInfo) {
+		super(elementType, entityInfo);
+	}
+
+}

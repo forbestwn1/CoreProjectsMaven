@@ -19,7 +19,7 @@
   	</dependency>
    <dependency>
      	<groupId>com.nosliw</groupId>
-    	<artifactId>corestory</artifactId>
+    	<artifactId>toolstory</artifactId>
         <version>0.0.1-SNAPSHOT</version>
    </dependency>
    <dependency>
