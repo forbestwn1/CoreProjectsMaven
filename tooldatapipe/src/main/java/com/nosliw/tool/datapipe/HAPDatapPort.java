@@ -5,7 +5,7 @@ import java.util.Map;
 import com.nosliw.core.application.common.datadefinition.HAPDataDefinitionReadonly;
 import com.nosliw.core.application.common.datadefinition.HAPDataDefinitionWritableWithInit;
 
-public class HAPInstanceDatapPort {
+public class HAPDatapPort {
 
 	String m_type;
 	

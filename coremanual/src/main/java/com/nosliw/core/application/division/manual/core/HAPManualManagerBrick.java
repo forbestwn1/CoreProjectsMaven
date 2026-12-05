@@ -18,6 +18,7 @@ import com.nosliw.core.application.common.brick.HAPIdBrick;
 import com.nosliw.core.application.common.brick.HAPIdBrickType;
 import com.nosliw.core.application.common.brick.serialize.HAPUtilityExport;
 import com.nosliw.core.application.common.brickcriteria.HAPManagerBrickCriteria;
+import com.nosliw.core.application.common.manual.HAPManualCompiler;
 import com.nosliw.core.application.common.manual.HAPManualContentProvider;
 import com.nosliw.core.application.common.manual.HAPManualContentProviderFile;
 import com.nosliw.core.application.common.manual.HAPManualDefinitionUtilityBrickLocation;
@@ -42,7 +43,7 @@ import com.nosliw.core.runtime.HAPRuntimeInfo;
 import com.nosliw.core.runtime.HAPRuntimeManager;
 
 @Component("manual")
-public class HAPManualManagerBrick implements HAPPluginDivision, HAPDeserilizerBundle{
+public class HAPManualManagerBrick implements HAPPluginDivision, HAPDeserilizerBundle, HAPManualCompiler{
 
 	private Map<String, HAPManualDefinitionPluginParserBrick> m_brickParserPlugin;
 	private Map<String, HAPManualPluginProcessorBrick> m_brickProcessorPlugin;

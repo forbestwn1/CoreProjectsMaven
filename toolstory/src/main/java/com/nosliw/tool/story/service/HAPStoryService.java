@@ -12,9 +12,9 @@ import com.nosliw.common.utils.HAPUtilityFileNio;
 import com.nosliw.core.application.common.brick.HAPBundleForBrick;
 import com.nosliw.core.application.common.brick.HAPIdBrick;
 import com.nosliw.core.application.common.brick.serialize.HAPUtilityExport;
+import com.nosliw.core.application.common.manual.HAPManualCompiler;
 import com.nosliw.core.application.common.manual.HAPManualContentProviderText;
 import com.nosliw.core.application.common.manual.HAPManualUtilityExporterContentProvider;
-import com.nosliw.core.application.division.manual.core.HAPManualManagerBrick;
 import com.nosliw.core.runtime.HAPRuntimeInfo;
 import com.nosliw.tool.story.converter.manual.HAPStoryConverterToManual;
 import com.nosliw.tool.story.design.HAPStoryDesign;
@@ -36,7 +36,7 @@ public class HAPStoryService{
 	private HAPConfigureStoryPersistence m_storyConfigure;
 	
 	@Autowired
-	private HAPManualManagerBrick m_manualService;
+	private HAPManualCompiler m_manualCompiler;
 
 	public HAPManualContentProviderText convertDesignToManual(HAPIdBrick brickId, HAPRuntimeInfo runtimeInfo) {
 		HAPStoryDesign design = m_designManager.getDesign(brickId);
@@ -75,7 +75,7 @@ public class HAPStoryService{
 		Path manualFolder = HAPUtilityLocation.getManualFolder(this.getStoryStorageRootPath(), brickId);
 		HAPManualContentProviderText contentProviderText = HAPManualUtilityExporterContentProvider.importContentText(manualFolder, m_parseService);
 		
-		HAPBundleForBrick bundleForBrick = m_manualService.compileToBundle(contentProviderText, runtimeInfo);
+		HAPBundleForBrick bundleForBrick = m_manualCompiler.compileToBundle(contentProviderText, runtimeInfo);
 		JSONObject out = new JSONObject(bundleForBrick.toStringValue(HAPSerializationFormat.JSON));
 
 		Path rootPath = this.m_storyDesignMan.getStoryStorageRootPath();

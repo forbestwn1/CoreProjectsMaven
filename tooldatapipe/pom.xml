@@ -4,10 +4,20 @@
     <groupId>com.nosliw</groupId>
     <artifactId>root</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <relativePath>../root</relativePath>
   </parent>
-  <groupId>com.nosliw</groupId>
   <artifactId>applicationdatapipe</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
   <name>applicationdatapipe</name>
   <description>applicationdatapipe</description>
+
+  <dependencies>
+
+   <dependency>
+   	<groupId>com.nosliw</groupId>
+   	<artifactId>coreapplicationcommon</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+   </dependency>
+
+  </dependencies>
+
 </project>
