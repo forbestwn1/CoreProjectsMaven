@@ -25,7 +25,7 @@ export const getDataSourcesService = function(payload = {}, config = {}){
 
 
 const getStoryBaseUrl = function(){
-	return nosliw.getConfigureValue("storyUrl");
+	return nosliw.getConfigureValue("brushUrl");
 }
 
 /**

@@ -43,14 +43,14 @@ public class HAPServiceStory {
 	private HAPDeserilizerBundle m_manualSerilizer;
 	
 	public HAPBundleForBrick getBundle(HAPIdBrick brickId, HAPRuntimeInfo runtimeInfo) {
-		String responsStr = this.m_restTemplate.getForObject(m_globalAppConfigure.getStoryBaseurl()+"bundle/"+brickId.getBrickTypeId().getBrickType()+"/" + brickId.getBrickTypeId().getVersion() + "/" + brickId.getId(), String.class);
+		String responsStr = this.m_restTemplate.getForObject(m_globalAppConfigure.getBrushBaseurl()+"bundle/"+brickId.getBrickTypeId().getBrickType()+"/" + brickId.getBrickTypeId().getVersion() + "/" + brickId.getId(), String.class);
 		HAPServiceData serviceData = new HAPServiceData();
 		serviceData.buildObject(new JSONObject(responsStr), HAPSerializationFormat.JSON);
 		return this.m_manualSerilizer.deserializeBundle((JSONObject)serviceData.getData());
 	}	
 
 	public HAPServiceData buildStandAlone(List<HAPStandaloneProviderRequest> requests) {
-		String responsStr = this.m_restTemplate.postForObject(m_globalAppConfigure.getStoryBaseurl()+"standalone", HAPManagerSerialize.getInstance().toStringValue(requests, HAPSerializationFormat.JSON) ,String.class);
+		String responsStr = this.m_restTemplate.postForObject(m_globalAppConfigure.getBrushBaseurl()+"standalone", HAPManagerSerialize.getInstance().toStringValue(requests, HAPSerializationFormat.JSON) ,String.class);
 		
 		HAPServiceData serviceData = new HAPServiceData();
 		serviceData.buildObject(new JSONObject(responsStr), HAPSerializationFormat.JSON);

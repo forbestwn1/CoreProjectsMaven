@@ -16,8 +16,8 @@ public class HAPConfigureGlobalApplication {
 	private ServiceConfig coreConfig;
 	@Name("datasource")
 	private ServiceConfig datasourceConfig;
-	@Name("story")
-	private ServiceConfig storyConfig;
+	@Name("brush")
+	private ServiceConfig brushConfig;
 
 	public ServiceConfig getStaticConfig() { return staticConfig; }
 	public void setStaticConfig(ServiceConfig staticConfig) { this.staticConfig = staticConfig; }
@@ -76,24 +76,24 @@ public class HAPConfigureGlobalApplication {
 		this.datasourceConfig = new ServiceConfig();
 	} this.datasourceConfig.setBaseurl(datasourceBaseurl); }
 
-	public ServiceConfig getStoryConfig() { return storyConfig; }
-	public void setStoryConfig(ServiceConfig storyConfig) { this.storyConfig = storyConfig; }
-	public String getStoryPort() { return this.storyConfig != null ? this.storyConfig.getPort() : null; }
-	public void setStoryPort(String storyPort) { if(this.storyConfig == null) {
-		this.storyConfig = new ServiceConfig();
-	} this.storyConfig.setPort(storyPort); }
-	public String getStoryDomain() { return this.storyConfig != null ? this.storyConfig.getDomain() : null; }
-	public void setStoryDomain(String storyDomain) { if(this.storyConfig == null) {
-		this.storyConfig = new ServiceConfig();
-	} this.storyConfig.setDomain(storyDomain); }
-	public String getStoryAppName() { return this.storyConfig != null ? this.storyConfig.getName() : null; }
-	public void setStoryAppName(String storyAppName) { if(this.storyConfig == null) {
-		this.storyConfig = new ServiceConfig();
-	} this.storyConfig.setName(storyAppName); }
-	public String getStoryBaseurl() { return this.storyConfig != null ? this.storyConfig.getBaseurl() : null; }
-	public void setStoryBaseurl(String storyBaseurl) { if(this.storyConfig == null) {
-		this.storyConfig = new ServiceConfig();
-	} this.storyConfig.setBaseurl(storyBaseurl); }
+	public ServiceConfig getBrushConfig() { return brushConfig; }
+	public void setBrushConfig(ServiceConfig brushConfig) { this.brushConfig = brushConfig; }
+	public String getBrushPort() { return this.brushConfig != null ? this.brushConfig.getPort() : null; }
+	public void setBrushPort(String brushPort) { if(this.brushConfig == null) {
+		this.brushConfig = new ServiceConfig();
+	} this.brushConfig.setPort(brushPort); }
+	public String getBrushDomain() { return this.brushConfig != null ? this.brushConfig.getDomain() : null; }
+	public void setBrushDomain(String brushDomain) { if(this.brushConfig == null) {
+		this.brushConfig = new ServiceConfig();
+	} this.brushConfig.setDomain(brushDomain); }
+	public String getBrushAppName() { return this.brushConfig != null ? this.brushConfig.getName() : null; }
+	public void setBrushAppName(String brushAppName) { if(this.brushConfig == null) {
+		this.brushConfig = new ServiceConfig();
+	} this.brushConfig.setName(brushAppName); }
+	public String getBrushBaseurl() { return this.brushConfig != null ? this.brushConfig.getBaseurl() : null; }
+	public void setBrushBaseurl(String brushBaseurl) { if(this.brushConfig == null) {
+		this.brushConfig = new ServiceConfig();
+	} this.brushConfig.setBaseurl(brushBaseurl); }
 
 	public static class ServiceConfig {
 		private String port;
