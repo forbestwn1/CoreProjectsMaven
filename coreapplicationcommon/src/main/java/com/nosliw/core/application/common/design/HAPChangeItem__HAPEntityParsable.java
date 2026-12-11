@@ -1,4 +1,4 @@
-package com.nosliw.core.application.common.change;
+package com.nosliw.core.application.common.design;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
