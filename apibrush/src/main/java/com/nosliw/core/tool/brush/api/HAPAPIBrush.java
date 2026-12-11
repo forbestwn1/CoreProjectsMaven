@@ -34,7 +34,7 @@ import com.nosliw.core.configure.global.HAPConfigureGlobalApplication;
 import com.nosliw.core.runtime.HAPRuntimeManager;
 import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
 import com.nosliw.tool.brush.design.HAPStoryManagerDesign;
 import com.nosliw.tool.brush.design.standalone.HAPStoryManagerStandalone;
@@ -80,7 +80,7 @@ public class HAPAPIBrush {
 	@PostMapping("/design/new")
     public String newDesign(@RequestParam String builderId, @RequestParam String brickType, @RequestParam String brickVersion) {
 		logEndpoint("/design/new", "builderId=" + builderId + ", brickType=" + brickType + ", brickVersion=" + brickVersion);
-		HAPStoryDesign storyDesign = m_designManager.newStoryDesign(new HAPIdBrickType(brickType, brickVersion), builderId, null);
+		HAPBrushDesign storyDesign = m_designManager.newStoryDesign(new HAPIdBrickType(brickType, brickVersion), builderId, null);
 		HAPStoryBuilderResponse newResponse = this.createResponseBuild(storyDesign);
 		HAPServiceData out = HAPServiceData.createSuccessData(newResponse);
 		logEndpointResult("/design/new", "Success", out);
@@ -91,7 +91,7 @@ public class HAPAPIBrush {
     public String buildDesignNext(@RequestBody String requestBody) {
 		logEndpoint("/design/build", "requestBody=" + requestBody);
 		HAPStoryBuilderRequest request = (HAPStoryBuilderRequest)this.m_entityParseService.parseEntityJSONExplicit(new JSONObject(requestBody), HAPStoryBuilderRequest.ENTITYNAMEFORSERIALIZE);
-		HAPStoryDesign storyDesign = m_designManager.designStory(request);
+		HAPBrushDesign storyDesign = m_designManager.designStory(request);
 		HAPStoryBuilderResponse buildResponse = this.createResponseBuild(storyDesign);
 		HAPServiceData out = HAPServiceData.createSuccessData(buildResponse);
 		logEndpointResult("/design/build", "Success", out);
@@ -101,7 +101,7 @@ public class HAPAPIBrush {
 	@GetMapping("/design/build/{}")
     public String getDesignBuild(@PathVariable String id) {
 		logEndpoint("/design/build", "get id=" + id);
-		HAPStoryDesign storyDesign = m_designManager.getDesign(new HAPIdBrick(id));
+		HAPBrushDesign storyDesign = m_designManager.getDesign(new HAPIdBrick(id));
 		HAPStoryBuilderResponse buildResponse = this.createResponseBuild(storyDesign);
 		HAPServiceData out = HAPServiceData.createSuccessData(buildResponse);
 		logEndpointResult("/design/build", "get Success", out);
@@ -135,7 +135,7 @@ public class HAPAPIBrush {
 	@GetMapping("/design/{brickType}/{brickVersion}/{id}")
     public String getDesign(@PathVariable String brickType, @PathVariable String brickVersion, @PathVariable String id) {
 		logEndpoint("/design/{brickType}/{brickVersion}/{id}", "brickType=" + brickType + ", brickVersion=" + brickVersion + ", id=" + id);
-		HAPStoryDesign design = m_designManager.getDesign(buildBrickId(brickType, brickVersion, id));
+		HAPBrushDesign design = m_designManager.getDesign(buildBrickId(brickType, brickVersion, id));
 		HAPServiceData out = HAPServiceData.createSuccessData(design);
 		logEndpointResult("/design/{brickType}/{brickVersion}/{id}", "Success", out);
 	    return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
@@ -184,7 +184,7 @@ public class HAPAPIBrush {
 	    return HAPUtilityJson.formatJson(serviceData.toStringValue(HAPSerializationFormat.JSON_FULL));
 	}	
 	
-	private HAPStoryBuilderResponse createResponseBuild(HAPStoryDesign storyDesign) {
+	private HAPStoryBuilderResponse createResponseBuild(HAPBrushDesign storyDesign) {
 		HAPStoryBuilderResponse out = new HAPStoryBuilderResponse(storyDesign.getBrickId());
 	    for(HAPStoryDesignMetadataStep stepInfo : this.m_designManager.buildStepsInfo(storyDesign)) {
 	    	out.addStepInfo(stepInfo);

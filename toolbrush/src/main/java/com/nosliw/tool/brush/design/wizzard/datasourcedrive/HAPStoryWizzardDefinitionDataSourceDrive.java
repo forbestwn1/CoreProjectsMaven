@@ -47,7 +47,7 @@ import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableSequence;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPageInputValidation;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPagePresent;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryTunnel;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryDesignSessionChange;
 import com.nosliw.tool.brush.design.HAPStoryDesignStep;
 import com.nosliw.tool.brush.design.HAPStoryDesignUtilityUI;
@@ -125,7 +125,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 	}
 	
 	@Override
-	public void initDesign(HAPStoryDesign design) {
+	public void initDesign(HAPBrushDesign design) {
 		//init step
 		design.newInitStep();
 		HAPStoryDesignSessionChange changeSession = design.newChangeReqestSession();
@@ -147,7 +147,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 	//error: attach error to answer
 	//next : next step name, question
 	@Override
-	public void processNext(HAPStoryDesign design, HAPStoryWizzardRequestDataNext request) {
+	public void processNext(HAPBrushDesign design, HAPStoryWizzardRequestDataNext request) {
 		HAPStoryDesignMetadataStepWizard stepData = request.getStepData();
 		String stepName = stepData.getStepDefinition().getName();
 		

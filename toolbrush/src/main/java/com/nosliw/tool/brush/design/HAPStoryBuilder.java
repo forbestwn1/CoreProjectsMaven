@@ -11,14 +11,14 @@ public interface HAPStoryBuilder {
 
 	String getBuilderId();
 	
-	HAPStoryDesign initDesign(HAPStoryDesign design);
+	HAPBrushDesign initDesign(HAPBrushDesign design);
 	
 	//design story according to change
 	//   storyDesign: current design
 	//   change : change
 	//out: design after change
-	HAPStoryDesign buildStory(HAPStoryDesign storyDesign, HAPStoryBuilderRequest changeRequest);
+	HAPBrushDesign buildStory(HAPBrushDesign storyDesign, HAPStoryBuilderRequest changeRequest);
 
-	List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPStoryDesign storyDesign);
+	List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign);
 	
 }

@@ -33,11 +33,11 @@ public class HAPStoryManagerDesign {
 	
     private Map<String, HAPStoryBuilder> m_builders;	
 	
-    private Map<String, Map<String, HAPStoryDesign>> m_designs;
+    private Map<String, Map<String, HAPBrushDesign>> m_designs;
     
     public HAPStoryManagerDesign() {
     	this.m_builders = new LinkedHashMap<String, HAPStoryBuilder>();
-    	this.m_designs = new LinkedHashMap<String, Map<String, HAPStoryDesign>>();
+    	this.m_designs = new LinkedHashMap<String, Map<String, HAPBrushDesign>>();
     }
     
 	@Autowired
@@ -47,9 +47,9 @@ public class HAPStoryManagerDesign {
 		}
 	}
 	
-	public HAPStoryDesign getDesign(HAPIdBrick brickId) {   
-		HAPStoryDesign out = null;
-		Map<String, HAPStoryDesign> byIds = this.m_designs.get(brickId.getBrickTypeId().getKey());
+	public HAPBrushDesign getDesign(HAPIdBrick brickId) {   
+		HAPBrushDesign out = null;
+		Map<String, HAPBrushDesign> byIds = this.m_designs.get(brickId.getBrickTypeId().getKey());
 		if(byIds!=null) {
 			out = byIds.get(brickId.getId());      
 		}
@@ -62,9 +62,9 @@ public class HAPStoryManagerDesign {
 		return out;
 	}
 	
-	public HAPStoryDesign newStoryDesign(HAPIdBrickType brickTypeId, String builderId, String designId) {
+	public HAPBrushDesign newStoryDesign(HAPIdBrickType brickTypeId, String builderId, String designId) {
 		HAPStoryBuilder storyBuilder = this.getBuilder(builderId);
-		HAPStoryDesign design = new HAPStoryDesign(designId!=null?designId:this.generateId(), brickTypeId, builderId, this.m_changeMan);
+		HAPBrushDesign design = new HAPBrushDesign(designId!=null?designId:this.generateId(), brickTypeId, builderId, this.m_changeMan);
 		design = storyBuilder.initDesign(design);
 	
 		this.setDesign(design);
@@ -73,8 +73,8 @@ public class HAPStoryManagerDesign {
 		return design;
 	}
 	
-	public HAPStoryDesign designStory(HAPStoryBuilderRequest designRequest) {
-		HAPStoryDesign design = this.getDesign(designRequest.getBrickId());
+	public HAPBrushDesign designStory(HAPStoryBuilderRequest designRequest) {
+		HAPBrushDesign design = this.getDesign(designRequest.getBrickId());
 		HAPStoryBuilder builder = this.getBuilder(design.getBuilderId());
 		design = builder.buildStory(design, designRequest);
 		
@@ -84,7 +84,7 @@ public class HAPStoryManagerDesign {
 		return design;
 	}
 
-	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPStoryDesign storyDesign){
+	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
 		return this.getBuilder(storyDesign.getBuilderId()).buildStepsInfo(storyDesign);
 	}
 	
@@ -92,11 +92,11 @@ public class HAPStoryManagerDesign {
 		return HAPUtilityFileNio.buildPath(this.m_storyConfigure.getPath());
 	}
 	
-	private void setDesign(HAPStoryDesign design) {
+	private void setDesign(HAPBrushDesign design) {
 		String brickTypeKey = design.getRootBrickType().getKey();
-		Map<String, HAPStoryDesign> byIds = this.m_designs.get(brickTypeKey);
+		Map<String, HAPBrushDesign> byIds = this.m_designs.get(brickTypeKey);
 		if(byIds == null) {
-			byIds = new LinkedHashMap<String, HAPStoryDesign>();
+			byIds = new LinkedHashMap<String, HAPBrushDesign>();
 			this.m_designs.put(brickTypeKey, byIds);
 		}
 		byIds.put(design.getId(), design);

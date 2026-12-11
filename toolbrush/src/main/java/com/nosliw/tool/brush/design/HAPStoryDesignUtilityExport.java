@@ -12,8 +12,8 @@ import com.nosliw.tool.brush.service.HAPUtilityLocation;
 
 public class HAPStoryDesignUtilityExport {
 
-	public static HAPStoryDesign loadDesign(Path rootPath, HAPIdBrick brickId, HAPServiceParseEntity entityParseService, HAPStoryManagerChange changeMan) {
-		HAPStoryDesign out = null;
+	public static HAPBrushDesign loadDesign(Path rootPath, HAPIdBrick brickId, HAPServiceParseEntity entityParseService, HAPStoryManagerChange changeMan) {
+		HAPBrushDesign out = null;
 		Path dir = HAPUtilityLocation.getDesignFolder(brickId, rootPath);
 		if(HAPUtilityFileNio.isPathExists(dir)) {
 			List<Path> children = HAPUtilityFileNio.getChildrenSortedByName(dir);
@@ -25,7 +25,7 @@ public class HAPStoryDesignUtilityExport {
 		return out;
 	}
 	
-	public static void saveStoryDesign(HAPStoryDesign storyDesign, Path rootPath) {  
+	public static void saveStoryDesign(HAPBrushDesign storyDesign, Path rootPath) {  
 		String seperator = "__";
 		
 		Path dir = HAPUtilityFileNio.getOrCreateFolder(HAPUtilityLocation.getDesignFolder(storyDesign.getBrickId(), rootPath));

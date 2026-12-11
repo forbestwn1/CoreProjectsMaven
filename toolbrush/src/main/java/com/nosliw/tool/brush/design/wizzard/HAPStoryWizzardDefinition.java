@@ -3,19 +3,19 @@ package com.nosliw.tool.brush.design.wizzard;
 import java.util.List;
 
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 
 public abstract class HAPStoryWizzardDefinition {
 
 	abstract public List<HAPStoryWizzardStepDefinition> getStepsDefinition();
 	
-	abstract public void initDesign(HAPStoryDesign design);
+	abstract public void initDesign(HAPBrushDesign design);
 	
 	//error: attach error to answer
 	//next : next step name, question
-	abstract public void processNext(HAPStoryDesign storyDesign, HAPStoryWizzardRequestDataNext request);
+	abstract public void processNext(HAPBrushDesign storyDesign, HAPStoryWizzardRequestDataNext request);
 	
-    protected void newStep(HAPStoryDesign design, HAPStoryDesignMetadataStepWizard stepMetaData) {
+    protected void newStep(HAPBrushDesign design, HAPStoryDesignMetadataStepWizard stepMetaData) {
     	
 		design.newStep(stepMetaData);
 
@@ -23,7 +23,7 @@ public abstract class HAPStoryWizzardDefinition {
 		this.assignIdToQuestionair(design, stepMetaData.getQuestionair());
     }
 
-    private void assignIdToQuestionair(HAPStoryDesign storyDesign, HAPStoryWizzardQuestionair questionair) {
+    private void assignIdToQuestionair(HAPBrushDesign storyDesign, HAPStoryWizzardQuestionair questionair) {
     	questionair.setId(storyDesign.generateId());
     	
     	String qType = questionair.getType();

@@ -17,7 +17,7 @@ import com.nosliw.core.application.common.manual.HAPManualContentProviderText;
 import com.nosliw.core.application.common.manual.HAPManualUtilityExporterContentProvider;
 import com.nosliw.core.runtime.HAPRuntimeInfo;
 import com.nosliw.tool.brush.converter.manual.HAPStoryConverterToManual;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryManagerDesign;
 
 @Component
@@ -39,7 +39,7 @@ public class HAPStoryService{
 	private HAPManualCompiler m_manualCompiler;
 
 	public HAPManualContentProviderText convertDesignToManual(HAPIdBrick brickId, HAPRuntimeInfo runtimeInfo) {
-		HAPStoryDesign design = m_designManager.getDesign(brickId);
+		HAPBrushDesign design = m_designManager.getDesign(brickId);
 		//convert
 		HAPManualContentProviderText contentProvider = HAPStoryConverterToManual.convert(design);
 		//save bundle content
@@ -48,7 +48,7 @@ public class HAPStoryService{
 		return contentProvider;
 	}
 
-	public HAPManualContentProviderText convertDesignToManual(HAPStoryDesign design, HAPRuntimeInfo runtimeInfo) {
+	public HAPManualContentProviderText convertDesignToManual(HAPBrushDesign design, HAPRuntimeInfo runtimeInfo) {
 		//convert
 		HAPManualContentProviderText contentProvider = HAPStoryConverterToManual.convert(design);
 		//save bundle content

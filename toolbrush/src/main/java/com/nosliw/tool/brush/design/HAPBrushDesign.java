@@ -20,7 +20,7 @@ import com.nosliw.tool.brush.design.change.HAPStoryManagerChange;
 //    store all the information about how story was build
 //    support transaction
 @HAPEntityWithAttribute
-public class HAPStoryDesign extends HAPEntityInfoImp{
+public class HAPBrushDesign extends HAPEntityInfoImp{
 
 	@HAPAttribute
 	public static final String IDINDEX = "idIndex";
@@ -59,13 +59,13 @@ public class HAPStoryDesign extends HAPEntityInfoImp{
 	
 	private List<HAPStoryDesignStep> m_changeHistory;
 	
-	public HAPStoryDesign(HAPStoryManagerChange changeMan) {
+	public HAPBrushDesign(HAPStoryManagerChange changeMan) {
 		this.m_story = new HAPStoryStory();
 		this.m_changeHistory = new ArrayList<HAPStoryDesignStep>();
 		this.m_changeMan = changeMan;
 	}
 	
-	public HAPStoryDesign(String id, HAPIdBrickType rootBrickType, String builderId, HAPStoryManagerChange changeMan) {
+	public HAPBrushDesign(String id, HAPIdBrickType rootBrickType, String builderId, HAPStoryManagerChange changeMan) {
 		this(changeMan);
 		this.setId(id);
 		this.m_rootBrickType = rootBrickType;

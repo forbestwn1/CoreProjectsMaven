@@ -71,11 +71,11 @@ import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableSequence;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPageInputValidation;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPagePresent;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryTunnel;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 
 public class HAPStoryConverterToManual {
 
-	public static HAPManualContentProviderText convert(HAPStoryDesign design) {
+	public static HAPManualContentProviderText convert(HAPBrushDesign design) {
 		HAPManualContentProviderText out = new HAPManualContentProviderText();
 		
 		HAPStoryStory story = design.getStory();
@@ -297,7 +297,7 @@ public class HAPStoryConverterToManual {
 	
 	
 	
-	private static String convertPage(HAPStoryElementUIPage pageElement, HAPStoryDesign design) {
+	private static String convertPage(HAPStoryElementUIPage pageElement, HAPBrushDesign design) {
 		HAPStoryStory story = design.getStory();
 		HAPStoryElementUIWrapperContent pageContentWrapperElement = (HAPStoryElementUIWrapperContent)story.getElement(pageElement.getChildElement(HAPStoryElementUIPage.CHILD_CONTENTWRAPPER).getElementId());
 		

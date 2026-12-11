@@ -20,15 +20,15 @@ public class HAPStoryDesignSessionChange {
 
 	private List<HAPStoryChangeItem> m_changeItems;
 	
-	private HAPStoryDesign m_storyDesign;
+	private HAPBrushDesign m_storyDesign;
 	
 	private HAPStoryDesignConfigureSessionChange m_configure;
 	
-	public HAPStoryDesignSessionChange(HAPStoryDesign storyDesign) {
+	public HAPStoryDesignSessionChange(HAPBrushDesign storyDesign) {
 		this(storyDesign, null);
 	}
 	
-	public HAPStoryDesignSessionChange(HAPStoryDesign storyDesign, HAPStoryDesignConfigureSessionChange configure) {
+	public HAPStoryDesignSessionChange(HAPBrushDesign storyDesign, HAPStoryDesignConfigureSessionChange configure) {
 		this.m_storyDesign = storyDesign;
 		this.m_configure = configure==null?new HAPStoryDesignConfigureSessionChange() : configure;
 		this.m_changeItems = new ArrayList<HAPStoryChangeItem>();

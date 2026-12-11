@@ -12,31 +12,31 @@ import com.nosliw.tool.brush.design.change.HAPStoryManagerChange;
 
 public class HAPStoryDesignUtilityParse {
 
-	public static HAPStoryDesign parseStoryDesign(String content, HAPServiceParseEntity entityParseService, HAPStoryManagerChange changeMan) {
-		HAPStoryDesign out = new HAPStoryDesign(changeMan);
+	public static HAPBrushDesign parseStoryDesign(String content, HAPServiceParseEntity entityParseService, HAPStoryManagerChange changeMan) {
+		HAPBrushDesign out = new HAPBrushDesign(changeMan);
 		
 		JSONObject designJsonObj = new JSONObject(content);
 		
 		out.buildEntityInfoByJson(designJsonObj);
 		
-		Object rootBrickTypeObj = designJsonObj.opt(HAPStoryDesign.ROOTBRICKTYPE);
+		Object rootBrickTypeObj = designJsonObj.opt(HAPBrushDesign.ROOTBRICKTYPE);
 		if(rootBrickTypeObj!=null) {
 			HAPIdBrickType rootBrickType = new HAPIdBrickType();
 			rootBrickType.buildObject(rootBrickTypeObj, HAPSerializationFormat.JSON);
 			out.setRootBrickType(rootBrickType);
 		}
 
-		out.setOwner((String)designJsonObj.opt(HAPStoryDesign.OWNER));
+		out.setOwner((String)designJsonObj.opt(HAPBrushDesign.OWNER));
 
-		out.setBuilderId(designJsonObj.getString(HAPStoryDesign.BUILDERID));
+		out.setBuilderId(designJsonObj.getString(HAPBrushDesign.BUILDERID));
 
-		out.setStory(HAPStoryUtilityStoryParse.parseStory(designJsonObj.getJSONObject(HAPStoryDesign.STORY), entityParseService));
+		out.setStory(HAPStoryUtilityStoryParse.parseStory(designJsonObj.getJSONObject(HAPBrushDesign.STORY), entityParseService));
 
-		JSONObject initStepJson = designJsonObj.getJSONObject(HAPStoryDesign.INITSTEP);
+		JSONObject initStepJson = designJsonObj.getJSONObject(HAPBrushDesign.INITSTEP);
 		HAPStoryDesignStep initStep = parseDesignStep(initStepJson, entityParseService);
 		out.setInitStep(initStep);
 		
-		JSONArray stepJsonArray = designJsonObj.optJSONArray(HAPStoryDesign.STEP);
+		JSONArray stepJsonArray = designJsonObj.optJSONArray(HAPBrushDesign.STEP);
 		if(stepJsonArray!=null) {
 			for(int i=0; i<stepJsonArray.length(); i++) {
 				HAPStoryDesignStep step = parseDesignStep(stepJsonArray.getJSONObject(i), entityParseService);

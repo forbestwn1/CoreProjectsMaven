@@ -28,7 +28,7 @@
   	</dependency>
   	<dependency>
   		<groupId>com.nosliw</groupId>
-  		<artifactId>apistory</artifactId>
+  		<artifactId>apibrush</artifactId>
         <version>0.0.1-SNAPSHOT</version>
   	</dependency>
 
@@ -89,7 +89,7 @@
   	</dependency>
   	<dependency>
   		<groupId>com.nosliw</groupId>
-  		<artifactId>toolstory</artifactId>
+  		<artifactId>toolbrush</artifactId>
         <version>0.0.1-SNAPSHOT</version>
   	</dependency>
 

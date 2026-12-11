@@ -11,7 +11,7 @@ import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponseBuild;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponseNew;
-import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
 import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStepEnd;
 
@@ -36,14 +36,14 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 	public String getBuilderId() {    return this.m_builderId;   }
 
 	@Override
-	public HAPStoryDesign initDesign(HAPStoryDesign design) {
+	public HAPBrushDesign initDesign(HAPBrushDesign design) {
 		this.m_wizzardDef.initDesign(design);	
     	return design;
 	}
 
 	//return all steps
 	@Override
-	public HAPStoryDesign buildStory(HAPStoryDesign storyDesign, HAPStoryBuilderRequest changeRequest) {
+	public HAPBrushDesign buildStory(HAPBrushDesign storyDesign, HAPStoryBuilderRequest changeRequest) {
         switch(changeRequest.getCommand()) {
         case COMMAND_PREVIOUS:
         	
@@ -81,37 +81,37 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 	}
 	
 	@Override
-	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPStoryDesign storyDesign){
+	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
 		List<HAPStoryDesignMetadataStep> out = new ArrayList<HAPStoryDesignMetadataStep>();
 		this.buildStepInfo(storyDesign, m_wizzardDef, out);
 		return out;
 	}
 
-	private String getCurrentStepName(HAPStoryDesign storyDesign) {
+	private String getCurrentStepName(HAPBrushDesign storyDesign) {
 		return ((HAPStoryDesignMetadataStepWizard)storyDesign.getCurrentStep().getMetaData()).getStepDefinition().getName();
 	}
 	
-	private HAPStoryBuilderResponse createResponseBuild(HAPStoryDesign storyDesign) {
+	private HAPStoryBuilderResponse createResponseBuild(HAPBrushDesign storyDesign) {
 		HAPStoryBuilderResponse out = new HAPStoryBuilderResponse(storyDesign.getBrickId());
 		this.buildStepInfo(storyDesign, m_wizzardDef, out.getStepInfos());
 		out.setCurrentSetp(storyDesign.getCurrentStepIndex());
 		return out;
 	}
 	
-	private HAPStoryBuilderResponseBuild createResultBuild(HAPStoryDesign storyDesign) {
+	private HAPStoryBuilderResponseBuild createResultBuild(HAPBrushDesign storyDesign) {
 		HAPStoryBuilderResponseBuild out = new HAPStoryBuilderResponseBuild();
 		out.setCurrentSetp(storyDesign.getCurrentStepIndex());
 		this.buildStepInfo(storyDesign, m_wizzardDef, out.getStepInfos());
 		return out;
 	}
 	
-	private HAPStoryBuilderResponseNew createResultNew(HAPStoryDesign storyDesign) {
+	private HAPStoryBuilderResponseNew createResultNew(HAPBrushDesign storyDesign) {
 		HAPStoryBuilderResponseNew out = new HAPStoryBuilderResponseNew(storyDesign.getBrickId());
 		this.buildStepInfo(storyDesign, m_wizzardDef, out.getStepInfos());
 		return out;
 	}
 	
-	private void buildStepInfo(HAPStoryDesign storyDesign, HAPStoryWizzardDefinition m_wizzardDef, List<HAPStoryDesignMetadataStep> steInfos) {
+	private void buildStepInfo(HAPBrushDesign storyDesign, HAPStoryWizzardDefinition m_wizzardDef, List<HAPStoryDesignMetadataStep> steInfos) {
 		for(int i=0; i<m_wizzardDef.getStepsDefinition().size(); i++) {
 			steInfos.add(new HAPStoryDesignMetadataStepWizard(m_wizzardDef.getStepsDefinition().get(i)));
 		}
