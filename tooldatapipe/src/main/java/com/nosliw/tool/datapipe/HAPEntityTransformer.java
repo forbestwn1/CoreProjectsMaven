@@ -2,7 +2,7 @@ package com.nosliw.tool.datapipe;
 
 import com.nosliw.common.parm.HAPParms;
 
-public class HAPDataConnector implements HAPWithDataPortOutput, HAPWithDataPortInput{
+public class HAPEntityTransformer implements HAPEntity, HAPWithDataPortOutput, HAPWithDataPortInput{
 
 	private String m_type;
 	

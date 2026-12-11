@@ -1,5 +1,5 @@
 package com.nosliw.tool.datapipe;
 
-public class HAPEnd {
+public class HAPEntityEnd {
 
 }

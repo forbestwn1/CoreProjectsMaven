@@ -4,11 +4,14 @@ import java.util.Set;
 
 public class HAPDataPipe {
 
-	private HAPStarter m_starter;
+	private Set<HAPEntityStarter> m_starters;
 	
-	private HAPEnd m_end;
+	private HAPEntityEnd m_end;
 	
-	private Set<HAPDataConnector> m_connectors;
+	private Set<HAPEntityTransformer> m_transformers;
+
+	private Set<HAPEntityConnectorPort> m_connectors;
+	
 	
 	
 }

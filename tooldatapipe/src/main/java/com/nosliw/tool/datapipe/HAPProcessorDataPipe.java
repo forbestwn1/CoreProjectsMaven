@@ -5,7 +5,7 @@ public class HAPProcessorDataPipe {
 	//build configure according to input and configure
 	//build output
 	//validation
-	public HAPDataConnector process(HAPDataConnector dataPipe) {
+	public HAPEntityTransformer process(HAPEntityTransformer dataPipe) {
 		
 	}
 	

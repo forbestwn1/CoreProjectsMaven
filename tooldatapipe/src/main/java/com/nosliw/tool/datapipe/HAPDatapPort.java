@@ -9,11 +9,11 @@ public class HAPDatapPort {
 
 	String m_type;
 	
-	//input
+	//input (provided by user)
 	Map<String, HAPDataDefinitionWritableWithInit> m_inPutDataDefinition;
 	
 	
-	//output
+	//output ()
 	Map<String, HAPDataDefinitionReadonly> m_outPutDataDefinition;
 	
 }
