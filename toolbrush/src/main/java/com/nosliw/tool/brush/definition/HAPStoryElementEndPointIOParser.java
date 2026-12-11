@@ -1,0 +1,14 @@
+package com.nosliw.tool.brush.definition;
+
+import org.json.JSONObject;
+
+import com.nosliw.common.serialization.HAPServiceParseEntity;
+
+abstract public class HAPStoryElementEndPointIOParser extends HAPStoryParserElement{
+
+	protected void parseToEntity(JSONObject jsonObj, HAPStoryElementEndPointIO element, HAPServiceParseEntity parseService) {
+		super.parseToEntity(jsonObj, element, parseService);
+		element.setIOType(jsonObj.getString(HAPStoryElementEndPointIO.IOTYPE));
+	}
+
+}

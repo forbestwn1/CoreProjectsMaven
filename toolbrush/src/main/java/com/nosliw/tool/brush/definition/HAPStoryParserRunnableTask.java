@@ -1,0 +1,22 @@
+package com.nosliw.tool.brush.definition;
+
+import org.json.JSONObject;
+
+import com.nosliw.common.serialization.HAPSerializationFormat;
+import com.nosliw.common.serialization.HAPServiceParseEntity;
+import com.nosliw.tool.brush.definition.runnable.HAPStoryDataAssociationForTask;
+
+abstract public class HAPStoryParserRunnableTask extends HAPStoryParserRunnable{
+
+	protected void parseToEntity(JSONObject jsonObj, HAPStoryRunnableTask runnable, HAPServiceParseEntity parseService) {
+		super.parseToEntity(jsonObj, runnable, parseService);
+		
+		JSONObject daJsonObj = jsonObj.optJSONObject(HAPStoryRunnableTask.DATAASSOCIATION);
+		if(daJsonObj!=null) {
+			HAPStoryDataAssociationForTask da = new HAPStoryDataAssociationForTask();
+			da.buildObject(daJsonObj, HAPSerializationFormat.JSON);
+			runnable.setDataAssociation(da);
+		}
+	}
+
+}

@@ -32,14 +32,14 @@ import com.nosliw.core.application.common.standalone.HAPStandaloneResponse;
 import com.nosliw.core.application.entity.datasource.HAPServiceDataSource;
 import com.nosliw.core.configure.global.HAPConfigureGlobalApplication;
 import com.nosliw.core.runtime.HAPRuntimeManager;
-import com.nosliw.tool.story.design.HAPStoryBuilderRequest;
-import com.nosliw.tool.story.design.HAPStoryBuilderResponse;
-import com.nosliw.tool.story.design.HAPStoryDesign;
-import com.nosliw.tool.story.design.HAPStoryDesignMetadataStep;
-import com.nosliw.tool.story.design.HAPStoryManagerDesign;
-import com.nosliw.tool.story.design.standalone.HAPStoryManagerStandalone;
-import com.nosliw.tool.story.service.HAPConfigureStoryDataSource;
-import com.nosliw.tool.story.service.HAPStoryService;
+import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
+import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
+import com.nosliw.tool.brush.design.HAPStoryDesign;
+import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
+import com.nosliw.tool.brush.design.HAPStoryManagerDesign;
+import com.nosliw.tool.brush.design.standalone.HAPStoryManagerStandalone;
+import com.nosliw.tool.brush.service.HAPConfigureStoryDataSource;
+import com.nosliw.tool.brush.service.HAPStoryService;
 
 @RestController
 @RequestMapping("/nosliw/brush")
