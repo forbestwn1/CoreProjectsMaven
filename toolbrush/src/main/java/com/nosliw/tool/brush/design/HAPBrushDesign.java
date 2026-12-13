@@ -4,14 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import com.nosliw.common.constant.HAPAttribute;
 import com.nosliw.common.constant.HAPEntityWithAttribute;
-import com.nosliw.common.info.HAPEntityInfoImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
 import com.nosliw.core.application.common.brick.HAPIdBrick;
 import com.nosliw.core.application.common.brick.HAPIdBrickType;
+import com.nosliw.core.application.common.design.HAPDesign;
 import com.nosliw.tool.brush.definition.HAPStoryStory;
 import com.nosliw.tool.brush.design.change.HAPStoryChangeItem;
 import com.nosliw.tool.brush.design.change.HAPStoryManagerChange;
@@ -20,29 +19,8 @@ import com.nosliw.tool.brush.design.change.HAPStoryManagerChange;
 //    store all the information about how story was build
 //    support transaction
 @HAPEntityWithAttribute
-public class HAPBrushDesign extends HAPEntityInfoImp{
+public class HAPBrushDesign extends HAPDesign{
 
-	@HAPAttribute
-	public static final String IDINDEX = "idIndex";
-
-	@HAPAttribute
-	public static final String OWNER = "owner";
-	
-	@HAPAttribute
-	public static final String BUILDERID = "builderId";
-	
-	@HAPAttribute
-	public static final String ROOTBRICKTYPE = "rootBrickType";
-	
-	@HAPAttribute
-	public static final String STORY = "story";
-	
-	@HAPAttribute
-	public static final String INITSTEP = "initStep";
-	
-	@HAPAttribute
-	public static final String STEP = "step";
-	
 	private HAPStoryManagerChange m_changeMan;
 
 	private int m_index = 0;
