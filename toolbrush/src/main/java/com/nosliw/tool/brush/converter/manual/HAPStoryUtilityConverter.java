@@ -9,7 +9,7 @@ import com.nosliw.common.interpolate.HAPStringTemplateUtil;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.utils.HAPUtilityFile;
 import com.nosliw.core.application.common.brick.HAPIdBrick;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 public class HAPStoryUtilityConverter {
 

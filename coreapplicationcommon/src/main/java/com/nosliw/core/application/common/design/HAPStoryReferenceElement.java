@@ -1,4 +1,4 @@
-package com.nosliw.tool.brush.definition;
+package com.nosliw.core.application.common.design;
 
 import com.nosliw.common.interfac.HAPEntityOrReference;
 import com.nosliw.common.serialization.HAPSerializable;

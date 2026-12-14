@@ -60,7 +60,7 @@ export const stateUtility = function () {
         isFinishStep: function (step) {
             var node_COMMONATRIBUTECONSTANT = nosliw.getNodeData("constant.COMMONATRIBUTECONSTANT");
             var node_COMMONCONSTANT = nosliw.getNodeData("constant.COMMONCONSTANT");
-            return step[node_COMMONATRIBUTECONSTANT.STORYDESIGNMETADATASTEP_TYPE] == node_COMMONCONSTANT.STORYDESIGN_STEP_METADATATYPE_END;
+            return step[node_COMMONATRIBUTECONSTANT.METADATASTEP_TYPE] == node_COMMONCONSTANT.STORYDESIGN_STEP_METADATATYPE_END;
         },
 
         getStepDisplayInfo : function(step){

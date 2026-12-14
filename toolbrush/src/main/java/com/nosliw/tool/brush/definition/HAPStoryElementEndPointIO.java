@@ -2,6 +2,8 @@ package com.nosliw.tool.brush.definition;
 
 import java.util.Map;
 
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
+
 public abstract class HAPStoryElementEndPointIO extends HAPStoryElement{
 
 	public static final String IOTYPE = "IOType";

@@ -27,6 +27,7 @@ import com.nosliw.core.application.common.brick.HAPIdBrick;
 import com.nosliw.core.application.common.brick.HAPIdBrickType;
 import com.nosliw.core.application.common.datasource.HAPQueryServiceDefinition;
 import com.nosliw.core.application.common.datasource.HAPServiceProfile;
+import com.nosliw.core.application.common.design.HAPMetadataStep;
 import com.nosliw.core.application.common.standalone.HAPStandaloneProviderRequest;
 import com.nosliw.core.application.common.standalone.HAPStandaloneResponse;
 import com.nosliw.core.application.entity.datasource.HAPServiceDataSource;
@@ -35,7 +36,6 @@ import com.nosliw.core.runtime.HAPRuntimeManager;
 import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
 import com.nosliw.tool.brush.design.HAPBrushDesign;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
 import com.nosliw.tool.brush.design.HAPStoryManagerDesign;
 import com.nosliw.tool.brush.design.standalone.HAPStoryManagerStandalone;
 import com.nosliw.tool.brush.service.HAPConfigureStoryDataSource;
@@ -186,7 +186,7 @@ public class HAPAPIBrush {
 	
 	private HAPStoryBuilderResponse createResponseBuild(HAPBrushDesign storyDesign) {
 		HAPStoryBuilderResponse out = new HAPStoryBuilderResponse(storyDesign.getBrickId());
-	    for(HAPStoryDesignMetadataStep stepInfo : this.m_designManager.buildStepsInfo(storyDesign)) {
+	    for(HAPMetadataStep stepInfo : this.m_designManager.buildStepsInfo(storyDesign)) {
 	    	out.addStepInfo(stepInfo);
 	    }
 		out.setCurrentSetp(storyDesign.getCurrentStepIndex());

@@ -1,4 +1,4 @@
-package com.nosliw.tool.brush.design;
+package com.nosliw.core.application.common.design;
 
 import java.util.Map;
 
@@ -11,7 +11,7 @@ import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 
 @HAPEntityWithAttribute
-public abstract class HAPStoryDesignMetadataStep extends HAPSerializableImp implements HAPEntityParsable{
+public abstract class HAPMetadataStep extends HAPSerializableImp implements HAPEntityParsable{
 
 	public static final String PARSABLEENTITYDOMAIN = "story.wizzard.metadata";
 	
@@ -20,7 +20,7 @@ public abstract class HAPStoryDesignMetadataStep extends HAPSerializableImp impl
 	
 	private String m_type;
 	
-	public HAPStoryDesignMetadataStep(String type) {
+	public HAPMetadataStep(String type) {
 		this.m_type = type;
 	}
 	
@@ -30,8 +30,8 @@ public abstract class HAPStoryDesignMetadataStep extends HAPSerializableImp impl
 
 	public abstract void clear();
 
-	public static HAPStoryDesignMetadataStep parseDesignMetadata(JSONObject jsonObj, HAPServiceParseEntity parseService) {
-		return (HAPStoryDesignMetadataStep)parseService.parseEntityJSONImplicitAttribute(jsonObj, TYPE, PARSABLEENTITYDOMAIN);
+	public static HAPMetadataStep parseDesignMetadata(JSONObject jsonObj, HAPServiceParseEntity parseService) {
+		return (HAPMetadataStep)parseService.parseEntityJSONImplicitAttribute(jsonObj, TYPE, PARSABLEENTITYDOMAIN);
 	}
 	
 	@Override

@@ -1,5 +1,8 @@
 package com.nosliw.tool.brush.definition;
 
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
+import com.nosliw.core.application.common.design.HAPStoryReferenceElement;
+
 //connection between event and task
 public abstract class HAPStoryElementContextRunnable extends HAPStoryElement{
 

@@ -7,11 +7,11 @@ import com.nosliw.common.info.HAPEntityInfo;
 import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
 import com.nosliw.tool.brush.definition.HAPStoryElementAccessory;
 import com.nosliw.tool.brush.definition.HAPStoryElementImpWithEntityInfoParser;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithEndPoint;
-import com.nosliw.tool.brush.definition.HAPStoryIdElementType;
 
 public class HAPStoryElementAccessoryConstant extends HAPStoryElementAccessory implements HAPStoryElementWithEndPoint{
 

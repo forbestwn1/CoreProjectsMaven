@@ -10,8 +10,8 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
-import com.nosliw.tool.brush.definition.HAPStoryIdElementType;
 import com.nosliw.tool.brush.definition.HAPStoryParserElement;
 
 public class HAPStoryElementUIContentTagCustom extends HAPStoryElement{

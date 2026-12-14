@@ -7,6 +7,7 @@ import com.nosliw.common.info.HAPEntityInfoImp;
 import com.nosliw.common.info.HAPWithEntityInfo;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 
 //root class for all element
 public abstract class HAPStoryElementImpWithEntityInfo extends HAPStoryElement implements HAPWithEntityInfo{

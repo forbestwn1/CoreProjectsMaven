@@ -24,6 +24,9 @@ import com.nosliw.core.application.common.brick.HAPIdBrickInBundle;
 import com.nosliw.core.application.common.datadefinition.HAPDataDefinitionWritable;
 import com.nosliw.core.application.common.datadefinition.HAPDataDefinitionWritableWithInit;
 import com.nosliw.core.application.common.datadefinition.HAPUtilityDataDefinition;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPStoryPath;
 import com.nosliw.core.application.common.manual.HAPManualContentProviderText;
 import com.nosliw.core.application.common.manual.HAPManualInfoContent;
 import com.nosliw.core.application.common.structure.HAPElementStructureLeafData;
@@ -36,7 +39,6 @@ import com.nosliw.core.application.common.valueport.HAPIdValuePortInBundle;
 import com.nosliw.core.application.spec.HAPEnumBrickType;
 import com.nosliw.core.application.spec.common.interactive.HAPUtilityInteractiveTaskValuePort;
 import com.nosliw.core.data.HAPData;
-import com.nosliw.tool.brush.definition.HAPStoryAlias;
 import com.nosliw.tool.brush.definition.HAPStoryChildElement;
 import com.nosliw.tool.brush.definition.HAPStoryContainerChildrenElementsCollection;
 import com.nosliw.tool.brush.definition.HAPStoryContainerChildrenElementsWrapper;
@@ -44,8 +46,6 @@ import com.nosliw.tool.brush.definition.HAPStoryElement;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithDataExpression;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithEndPoint;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithVariable;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
-import com.nosliw.tool.brush.definition.HAPStoryPath;
 import com.nosliw.tool.brush.definition.HAPStoryRunnable;
 import com.nosliw.tool.brush.definition.HAPStoryRunnableTask;
 import com.nosliw.tool.brush.definition.HAPStoryStory;
@@ -78,7 +78,7 @@ public class HAPStoryConverterToManual {
 	public static HAPManualContentProviderText convert(HAPBrushDesign design) {
 		HAPManualContentProviderText out = new HAPManualContentProviderText();
 		
-		HAPStoryStory story = design.getStory();
+		HAPStoryStory story = (HAPStoryStory)design.getStory();
 		//get module element (root)
 		HAPStoryElementEntityModule moduleElement = (HAPStoryElementEntityModule)story.getElement(new HAPStoryAlias(HAPStoryStory.ALIAS_ROOT));
 		
@@ -105,8 +105,8 @@ public class HAPStoryConverterToManual {
 			if(runnableType.equals(HAPConstantShared.STORYNODE_TYPE_TASK_COMMAND)) {
 				HAPStoryRunnableCommand commandRunnable = (HAPStoryRunnableCommand)runnable;
 
-				HAPStoryElement commandHostEle = HAPStoryUtilityStory.getDescendantElement(commandRunnable.getPathToCommandHost(), story);
-				HAPStoryElement commandValePortEle = HAPStoryUtilityStory.getDescendantElement(commandRunnable.getPathToCommandHost().getBaseStoryElementId(), new HAPPath(commandRunnable.getPathToCommandHost().getPath()).appendPath(commandRunnable.getSubpathToValuePort()), story);
+				HAPStoryElement commandHostEle = (HAPStoryElement)HAPStoryUtilityStory.getDescendantElement(commandRunnable.getPathToCommandHost(), story);
+				HAPStoryElement commandValePortEle = (HAPStoryElement)HAPStoryUtilityStory.getDescendantElement(commandRunnable.getPathToCommandHost().getBaseStoryElementId(), new HAPPath(commandRunnable.getPathToCommandHost().getPath()).appendPath(commandRunnable.getSubpathToValuePort()), story);
 
 				if(commandHostEle.getElementType().getElementType().equals(HAPConstantShared.STORYNODE_TYPE_SERVICE)) {
 					HAPStoryElementEntityDataSource dataSourceElement = (HAPStoryElementEntityDataSource)commandHostEle;
@@ -215,7 +215,7 @@ public class HAPStoryConverterToManual {
 		HAPIdValuePortInBundle valuePortIdInBundle = null;
 		
 		HAPIdValuePort valuePortId = null;
-		HAPStoryElement entityElement =  HAPStoryUtilityStory.getDescendantElement(basePath, story);
+		HAPStoryElement entityElement =  (HAPStoryElement)HAPStoryUtilityStory.getDescendantElement(basePath, story);
 		if(entityElement.getElementType().equals(HAPStoryElementEntityDataSource.TYPEID)) {
 			String[] subPathSegs = subPath.getPathSegments();
 			String commandPath = subPathSegs[0];
@@ -253,7 +253,7 @@ public class HAPStoryConverterToManual {
 		
 		String source = null;
 		
-		HAPStoryElement sourceEndpointEle = HAPStoryUtilityStory.getDescendantElement(new HAPStoryPath(endPointWrapperEleIdSource, new HAPPath(HAPStoryElementWithEndPoint.CHILD_ENDPOINT)), story);
+		HAPStoryElement sourceEndpointEle = (HAPStoryElement)HAPStoryUtilityStory.getDescendantElement(new HAPStoryPath(endPointWrapperEleIdSource, new HAPPath(HAPStoryElementWithEndPoint.CHILD_ENDPOINT)), story);
 		if(sourceEndpointEle.getElementType().equals(HAPStoryElementEndPointIOConstant.TYPE)) {
 			HAPStoryElementEndPointIOConstant constantEndPointElement = (HAPStoryElementEndPointIOConstant)sourceEndpointEle;
 			if(constantEndPointElement.getData()!=null) {
@@ -282,7 +282,7 @@ public class HAPStoryConverterToManual {
 					.getContent();			
 		}
 		
-		HAPStoryElement targetEndpointEle = HAPStoryUtilityStory.getDescendantElement(new HAPStoryPath(endPointWrapperEleIdTarget, new HAPPath(HAPStoryElementWithEndPoint.CHILD_ENDPOINT)), story);
+		HAPStoryElement targetEndpointEle = (HAPStoryElement)HAPStoryUtilityStory.getDescendantElement(new HAPStoryPath(endPointWrapperEleIdTarget, new HAPPath(HAPStoryElementWithEndPoint.CHILD_ENDPOINT)), story);
 		HAPStoryElementEndPointIOVariable targetEndPointElement = (HAPStoryElementEndPointIOVariable)targetEndpointEle;
 		String target = new HAPStringTemplate(HAPUtilityFile.getInputStreamOnClassPath(HAPStoryConverterToManual.class, "tunnel_target.temp"))
 				.setParm("variableName", tunnel.getTarget())
@@ -298,7 +298,7 @@ public class HAPStoryConverterToManual {
 	
 	
 	private static String convertPage(HAPStoryElementUIPage pageElement, HAPBrushDesign design) {
-		HAPStoryStory story = design.getStory();
+		HAPStoryStory story = (HAPStoryStory)design.getStory();
 		HAPStoryElementUIWrapperContent pageContentWrapperElement = (HAPStoryElementUIWrapperContent)story.getElement(pageElement.getChildElement(HAPStoryElementUIPage.CHILD_CONTENTWRAPPER).getElementId());
 		
 		return new HAPStringTemplate(HAPUtilityFile.getInputStreamOnClassPath(HAPStoryConverterToManual.class, "ui_page.temp"))
@@ -335,7 +335,7 @@ public class HAPStoryConverterToManual {
 	
 	private static String convertUIContent(HAPStoryIdElement elementId, HAPStoryStory story) {
 		String out = null;
-		HAPStoryElement storyElement = story.getElement(elementId);
+		HAPStoryElement storyElement = (HAPStoryElement)story.getElement(elementId);
 		String elementType = storyElement.getElementType().getElementType();
 		if(elementType.equals(HAPConstantShared.STORYNODE_TYPE_UICONTENT_HTML)) {
 			out = convertHTMLContent((HAPStoryElementUIContentHtml)storyElement, story);

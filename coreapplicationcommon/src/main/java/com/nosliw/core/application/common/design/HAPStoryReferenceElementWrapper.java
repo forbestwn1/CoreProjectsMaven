@@ -1,4 +1,4 @@
-package com.nosliw.tool.brush.definition;
+package com.nosliw.core.application.common.design;
 
 import java.util.Map;
 
@@ -35,7 +35,7 @@ public class HAPStoryReferenceElementWrapper extends HAPSerializableImp implemen
 	}
 	
 	@Override
-	public void processAlias(HAPStoryStory story) {
+	public void processAlias(HAPStory story) {
 		if(this.m_elementId==null) {
 			this.m_elementId = story.getElementId(this.m_alias.getName());
 		}

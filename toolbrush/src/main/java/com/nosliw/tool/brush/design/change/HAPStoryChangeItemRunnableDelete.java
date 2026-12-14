@@ -8,8 +8,10 @@ import org.springframework.stereotype.Component;
 import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPChangeItem__HAPEntityParsable;
 
-public class HAPStoryChangeItemRunnableDelete extends HAPStoryChangeItem{
+public class HAPStoryChangeItemRunnableDelete extends HAPChangeItem{
 
 	public static final String RUNNABLEID = "runnableId";
 	
@@ -35,7 +37,7 @@ public class HAPStoryChangeItemRunnableDelete extends HAPStoryChangeItem{
 }
 
 @Component
-class HAPStoryChangeItemRunnableDelete_HAPEntityParsable extends HAPStoryChangeItem__HAPEntityParsable{
+class HAPStoryChangeItemRunnableDelete_HAPEntityParsable extends HAPChangeItem__HAPEntityParsable{
 
 	@Override
 	public String getSubName() {    return HAPConstantShared.STORYDESIGN_CHANGETYPE_RUNNABLE_DELETE;   }

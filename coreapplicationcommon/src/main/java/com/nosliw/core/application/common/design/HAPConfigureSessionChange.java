@@ -1,14 +1,14 @@
-package com.nosliw.tool.brush.design;
+package com.nosliw.core.application.common.design;
 
-public class HAPStoryDesignConfigureSessionChange {
+public class HAPConfigureSessionChange {
 
 	private Boolean m_extend;
 	
-	public HAPStoryDesignConfigureSessionChange() {
+	public HAPConfigureSessionChange() {
 		this(null);
 	}
 	
-    public HAPStoryDesignConfigureSessionChange(Boolean extend) {
+    public HAPConfigureSessionChange(Boolean extend) {
 		this.m_extend = extend;
 		if(this.m_extend==null) {
 			this.m_extend = true;

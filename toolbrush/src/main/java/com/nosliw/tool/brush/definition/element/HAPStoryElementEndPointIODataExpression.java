@@ -11,11 +11,11 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 import com.nosliw.core.data.expression.definition.HAPDefinitionDataExpression;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
 import com.nosliw.tool.brush.definition.HAPStoryElementEndPointIO;
 import com.nosliw.tool.brush.definition.HAPStoryElementEndPointIOParser;
-import com.nosliw.tool.brush.definition.HAPStoryIdElementType;
 
 @HAPEntityWithAttribute
 public class HAPStoryElementEndPointIODataExpression extends HAPStoryElementEndPointIO{

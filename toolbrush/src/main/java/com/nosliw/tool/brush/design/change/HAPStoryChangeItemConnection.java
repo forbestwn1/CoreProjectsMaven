@@ -9,10 +9,12 @@ import com.nosliw.common.constant.HAPEntityWithAttribute;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.serialization.HAPUtilityJson;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPChangeItem__HAPEntityParsable;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 @HAPEntityWithAttribute
-public abstract class HAPStoryChangeItemConnection extends HAPStoryChangeItem{
+public abstract class HAPStoryChangeItemConnection extends HAPChangeItem{
 
 	@HAPAttribute
 	public static final String ELEMENTIDSOURCE = "elementIdSource";
@@ -59,7 +61,7 @@ public abstract class HAPStoryChangeItemConnection extends HAPStoryChangeItem{
 	}
 }
 
-abstract class HAPStoryChangeItemConnection_HAPEntityParsable extends HAPStoryChangeItem__HAPEntityParsable{
+abstract class HAPStoryChangeItemConnection_HAPEntityParsable extends HAPChangeItem__HAPEntityParsable{
 
 	protected void parseToEntity(JSONObject jsonObj, HAPStoryChangeItemConnection changeItem, HAPServiceParseEntity parseService) {
 		super.parseToEntity(jsonObj, changeItem, parseService);

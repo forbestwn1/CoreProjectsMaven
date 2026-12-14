@@ -8,9 +8,11 @@ import com.nosliw.common.constant.HAPAttribute;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.serialization.HAPUtilityJson;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPChangeItem__HAPEntityParsable;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
-abstract public class HAPStoryChangeItemModifyElement extends HAPStoryChangeItem{
+abstract public class HAPStoryChangeItemModifyElement extends HAPChangeItem{
 
 	@HAPAttribute
 	public static final String TARGETELEMENTID = "targetElementId";
@@ -36,7 +38,7 @@ abstract public class HAPStoryChangeItemModifyElement extends HAPStoryChangeItem
 	}
 }
 
-abstract class HAPStoryChangeItemModifyElement_HAPEntityParsable extends HAPStoryChangeItem__HAPEntityParsable{
+abstract class HAPStoryChangeItemModifyElement_HAPEntityParsable extends HAPChangeItem__HAPEntityParsable{
 
 	protected void parseToEntity(JSONObject jsonObj, HAPStoryChangeItemModifyElement changeItem, HAPServiceParseEntity parseService) {
 		super.parseToEntity(jsonObj, changeItem, parseService);

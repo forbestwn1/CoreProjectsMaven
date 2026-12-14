@@ -2,6 +2,8 @@ package com.nosliw.tool.brush.definition;
 
 import java.util.Map;
 
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
+
 //entity element (module, page, datasource, ....)
 public abstract class HAPStoryElementEntityComplex 
                         extends HAPStoryElement 

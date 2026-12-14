@@ -13,11 +13,17 @@ import com.nosliw.common.info.HAPEntityInfoImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPElement;
+import com.nosliw.core.application.common.design.HAPStory;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
+import com.nosliw.core.application.common.design.HAPStoryReferenceElement;
 
 //static information
 //no transaction
 @HAPEntityWithAttribute
-public class HAPStoryStory extends HAPEntityInfoImp{
+public class HAPStoryStory extends HAPEntityInfoImp implements HAPStory{
 
 	public static final String ALIAS_ROOT = "__root___";
 	
@@ -45,7 +51,7 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 	private int m_index = 0;
 	
 	//all elements
-	private Map<HAPStoryIdElement, HAPStoryElement> m_elements;
+	private Map<HAPStoryIdElement, HAPElement> m_elements;
 	
 	//alias
 	private Map<String, HAPStoryIdElement> m_elementByAliase;
@@ -60,7 +66,7 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 	private Map<String, String> m_aliaseByRunnableId;
 	
 	public HAPStoryStory() {
-		this.m_elements = new LinkedHashMap<HAPStoryIdElement, HAPStoryElement>();
+		this.m_elements = new LinkedHashMap<HAPStoryIdElement, HAPElement>();
 		this.m_elementByAliase = new LinkedHashMap<String, HAPStoryIdElement>();
 		this.m_aliaseByElementId = new LinkedHashMap<HAPStoryIdElement, String>();
 		
@@ -118,8 +124,9 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 	}
 
 	
-	public HAPStoryElement getElement(HAPStoryReferenceElement eleRef) {
-		HAPStoryElement out = null;
+	@Override
+	public HAPElement getElement(HAPStoryReferenceElement eleRef) {
+		HAPElement out = null;
 		
 		String refType = eleRef.getEntityOrReferenceType();
 		if(refType.equals(HAPConstantShared.STORY_ELEMENT_REFERENCE_ID)) {
@@ -133,8 +140,10 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 		return out;
 	}
 	
+	@Override
 	public HAPStoryIdElement getElementId(String alias) {	return this.m_elementByAliase.get(alias);	}
 	
+	@Override
 	public HAPStoryAlias getElementAlias(HAPStoryIdElement eleId) {
 		for(String alias : this.m_elementByAliase.keySet()) {
 			if(eleId.equals(this.m_elementByAliase.get(alias))) {
@@ -144,8 +153,9 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 		return null;
 	}
 	
-	public HAPStoryElement addElement(HAPStoryElement element) {
-		HAPStoryElement out = element;
+	@Override
+	public HAPElement addElement(HAPElement element) {
+		HAPElement out = element;
 		if(out.getElementId()==null) {
 			this.buildElementId(out);
 		}
@@ -161,9 +171,10 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 		}
 	}
 	
-	public HAPStoryElement addElement(HAPStoryElement element, HAPStoryAlias alias) {
+	@Override
+	public HAPElement addElement(HAPElement element, HAPStoryAlias alias) {
 		//add element
-		HAPStoryElement out = this.addElement(element);
+		HAPElement out = this.addElement(element);
 		
 		//set alias
 		setElementAlias(out.getElementId(), alias);
@@ -171,14 +182,15 @@ public class HAPStoryStory extends HAPEntityInfoImp{
 		return out;
 	}
 	
-	public HAPStoryElement deleteElement(HAPStoryIdElement eleId) {
-		HAPStoryElement out = this.m_elements.remove(eleId);
+	@Override
+	public HAPElement deleteElement(HAPStoryIdElement eleId) {
+		HAPElement out = this.m_elements.remove(eleId);
 		String alias = this.m_aliaseByElementId.remove(eleId);
 		this.m_elementByAliase.remove(alias);
 		return out;
 	}
 	
-	public void buildElementId(HAPStoryElement element) {
+	public void buildElementId(HAPElement element) {
 		this.m_index++;
 		element.setElementId(new HAPStoryIdElement(this.m_index+"", new HAPStoryIdElementType(element.getElementType().getKey())));
 	}

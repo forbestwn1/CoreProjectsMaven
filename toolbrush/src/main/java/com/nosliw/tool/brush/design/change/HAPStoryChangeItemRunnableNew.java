@@ -11,11 +11,13 @@ import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.definition.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPChangeItem__HAPEntityParsable;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
 import com.nosliw.tool.brush.definition.HAPStoryRunnable;
 import com.nosliw.tool.brush.definition.HAPStoryUtilityStoryParse;
 
-public class HAPStoryChangeItemRunnableNew extends HAPStoryChangeItem{
+public class HAPStoryChangeItemRunnableNew extends HAPChangeItem{
 
 	@HAPAttribute
 	public static final String ALIAS = "alias";
@@ -56,7 +58,7 @@ public class HAPStoryChangeItemRunnableNew extends HAPStoryChangeItem{
 }
 
 @Component
-class HAPStoryChangeItemRunnableNew_HAPEntityParsable extends HAPStoryChangeItem__HAPEntityParsable{
+class HAPStoryChangeItemRunnableNew_HAPEntityParsable extends HAPChangeItem__HAPEntityParsable{
 
 	@Override
 	public String getSubName() {    return HAPConstantShared.STORYDESIGN_CHANGETYPE_RUNNABLE_NEW;   }

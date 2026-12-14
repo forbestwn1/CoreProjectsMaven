@@ -12,6 +12,7 @@ import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPUtilityFileNio;
 import com.nosliw.core.application.common.brick.HAPIdBrick;
 import com.nosliw.core.application.common.brick.HAPIdBrickType;
+import com.nosliw.core.application.common.design.HAPMetadataStep;
 import com.nosliw.core.service.idgenerator.HAPServiceIdGenerator;
 import com.nosliw.tool.brush.design.change.HAPStoryManagerChange;
 import com.nosliw.tool.brush.service.HAPConfigureStoryPersistence;
@@ -84,7 +85,7 @@ public class HAPStoryManagerDesign {
 		return design;
 	}
 
-	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
+	public List<HAPMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
 		return this.getBuilder(storyDesign.getBuilderId()).buildStepsInfo(storyDesign);
 	}
 	

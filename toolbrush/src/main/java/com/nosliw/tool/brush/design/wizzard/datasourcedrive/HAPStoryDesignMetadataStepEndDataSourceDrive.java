@@ -10,8 +10,8 @@ import com.nosliw.common.constant.HAPEntityWithAttribute;
 import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStepEnd;
-import com.nosliw.tool.brush.design.HAPStoryParserEntityMetadataStep;
+import com.nosliw.core.application.common.design.HAPStoryDesignMetadataStepEnd;
+import com.nosliw.core.application.common.design.HAPStoryParserEntityMetadataStep;
 
 @HAPEntityWithAttribute
 public class HAPStoryDesignMetadataStepEndDataSourceDrive extends HAPStoryDesignMetadataStepEnd{

@@ -15,6 +15,10 @@ import com.nosliw.core.application.common.datadefinition.HAPDefinitionParmReques
 import com.nosliw.core.application.common.datadefinition.HAPDefinitionParmResponse;
 import com.nosliw.core.application.common.datarule.HAPUtilityDataRule;
 import com.nosliw.core.application.common.datasource.HAPServiceProfile;
+import com.nosliw.core.application.common.design.HAPStep;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPStoryPath;
 import com.nosliw.core.application.common.uitag.HAPUITagInfo;
 import com.nosliw.core.application.common.uitag.HAPUITageQueryData;
 import com.nosliw.core.application.entity.datasource.HAPServiceDataSource;
@@ -22,13 +26,10 @@ import com.nosliw.core.application.entity.uitag.HAPServiceUITag;
 import com.nosliw.core.configure.global.HAPConfigureMiniApp;
 import com.nosliw.core.data.HAPDataTypeHelper;
 import com.nosliw.core.data.HAPDataTypeManager;
-import com.nosliw.tool.brush.definition.HAPStoryAlias;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithConstant;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithDataExpression;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithDataSource;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithVariable;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
-import com.nosliw.tool.brush.definition.HAPStoryPath;
 import com.nosliw.tool.brush.definition.HAPStoryStory;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementAccessoryCommand;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementEntityDataSource;
@@ -48,9 +49,8 @@ import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPageInputVali
 import com.nosliw.tool.brush.definition.runnable.HAPStoryRunnableUIPagePresent;
 import com.nosliw.tool.brush.definition.runnable.HAPStoryTunnel;
 import com.nosliw.tool.brush.design.HAPBrushDesign;
-import com.nosliw.tool.brush.design.HAPStoryDesignSessionChange;
-import com.nosliw.tool.brush.design.HAPStoryDesignStep;
 import com.nosliw.tool.brush.design.HAPStoryDesignUtilityUI;
+import com.nosliw.tool.brush.design.HAPStorySessionChange;
 import com.nosliw.tool.brush.design.change.HAPStoryChangeInfoConnectionContainer;
 import com.nosliw.tool.brush.design.change.HAPStoryChangeItemElementNew;
 import com.nosliw.tool.brush.design.change.HAPStoryChangeItemRunnableNew;
@@ -128,7 +128,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 	public void initDesign(HAPBrushDesign design) {
 		//init step
 		design.newInitStep();
-		HAPStoryDesignSessionChange changeSession = design.newChangeReqestSession();
+		HAPStorySessionChange changeSession = (HAPStorySessionChange)design.newChangeReqestSession();
 		changeSession.addChangeItemNew(new HAPStoryElementEntityModule(), ALIAS_ELEMENT_MODULE);
 		changeSession.commit();
 
@@ -138,7 +138,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 		this.newStep(design, stepMetaData);
 	}
 	
-	private void setAnsweredQuestionairToStep(HAPStoryDesignStep step, HAPStoryWizzardQuestionair answeredQuestionair) {
+	private void setAnsweredQuestionairToStep(HAPStep step, HAPStoryWizzardQuestionair answeredQuestionair) {
 		HAPStoryDesignMetadataStepWizard stepMetaData = (HAPStoryDesignMetadataStepWizard)step.getMetaData();
 		stepMetaData.setQuestionair(answeredQuestionair);
 		HAPStoryWizzardUtilityQuestion.cleanError(answeredQuestionair);
@@ -161,7 +161,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 			this.setAnsweredQuestionairToStep(design.getCurrentStep(), questionair);
 
 			//apply answer for data source selection
-			HAPStoryDesignSessionChange changeSession = design.newChangeReqestSession();
+			HAPStorySessionChange changeSession = (HAPStorySessionChange)design.newChangeReqestSession();
 			String dataSourceId = choosServiceQuestion.getDataSourceName();
 			HAPServiceProfile dataSrouceProfile = null;
 			if(dataSourceId!=null) {
@@ -197,7 +197,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 			//set answer
 			this.setAnsweredQuestionairToStep(design.getCurrentStep(), questionair);
 
-			HAPStoryDesignSessionChange changeSession = design.newChangeReqestSession();
+			HAPStorySessionChange changeSession = (HAPStorySessionChange)design.newChangeReqestSession();
 			
 			//add page to module
 			Pair<HAPStoryChangeItemElementNew, HAPStoryChangeItemElementNew> pagePair = HAPStoryElementUIUtility.newUIPage(changeSession, ALIAS_ELEMENT_MODULE, null);
@@ -436,7 +436,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 		
 	}
 	
-	private void buildReqestParm(HAPStoryDesignSessionChange changeSession, HAPDefinitionParmRequest parmDef, HAPStoryWizzardUITagInfo uiTagInfo, HAPStoryChangeItemElementNew newPageContentWrapperChange, HAPStoryChangeItemElementNew newRequestContentChange, boolean isPreselected) {
+	private void buildReqestParm(HAPStorySessionChange changeSession, HAPDefinitionParmRequest parmDef, HAPStoryWizzardUITagInfo uiTagInfo, HAPStoryChangeItemElementNew newPageContentWrapperChange, HAPStoryChangeItemElementNew newRequestContentChange, boolean isPreselected) {
 
 		//add variable
 		HAPStoryChangeItemElementNew newVariableChange = HAPStoryChangeUtility.buildNewAppendVariableChange(changeSession, newPageContentWrapperChange.getElementId(), parmDef.getDataDefinition(), parmDef);
@@ -493,7 +493,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 		return out;
 	}
 	
-	private HAPStoryChangeItemElementNew buildResponseUIByData(HAPStoryDesignSessionChange changeSession, HAPStoryWizzardQuestionairGroup dataGroupQ) {
+	private HAPStoryChangeItemElementNew buildResponseUIByData(HAPStorySessionChange changeSession, HAPStoryWizzardQuestionairGroup dataGroupQ) {
 		HAPStoryChangeItemElementNew out = null;
 		if(this.isDataShown(dataGroupQ)) {
 			//get static info
@@ -569,7 +569,7 @@ public class HAPStoryWizzardDefinitionDataSourceDrive extends HAPStoryWizzardDef
 		return out;
 	}
 	
-	private void applyDataSourceSelection(HAPStoryDesignSessionChange changeSession, String dataSourceId, HAPServiceProfile dataSrouceProfile) {
+	private void applyDataSourceSelection(HAPStorySessionChange changeSession, String dataSourceId, HAPServiceProfile dataSrouceProfile) {
 		//data source item
 		//put data source under module
 		HAPStoryChangeItemElementNew dataSourceChangeNew = changeSession.addChangeItemNew(new HAPStoryElementEntityDataSource(dataSourceId, dataSrouceProfile), ALIAS_ELEMENT_DATASOURCE);

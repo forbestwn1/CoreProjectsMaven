@@ -4,6 +4,7 @@ import org.json.JSONObject;
 
 import com.nosliw.common.serialization.HAPParserEntityImpWithDomain;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 abstract public class HAPStoryParserElement  extends HAPParserEntityImpWithDomain{
 

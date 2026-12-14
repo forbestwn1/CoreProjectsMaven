@@ -4,6 +4,7 @@ import java.util.Map;
 
 import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 public class HAPStoryChildElement extends HAPSerializableImp{
 

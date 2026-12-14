@@ -9,7 +9,7 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPParserEntity;
 import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
+import com.nosliw.core.application.common.design.HAPMetadataStep;
 
 @HAPEntityWithAttribute
 public class HAPStoryWizzardRequestDataNext extends HAPSerializableImp implements HAPEntityParsable{
@@ -38,7 +38,7 @@ class HAPStoryWizzardRequestDataNext_HAPEntityParsable implements HAPParserEntit
 		JSONObject jsonObj = (JSONObject)obj;
 		HAPStoryWizzardRequestDataNext out = new HAPStoryWizzardRequestDataNext();
 		
-		out.setStepData((HAPStoryDesignMetadataStepWizard)HAPStoryDesignMetadataStep.parseDesignMetadata(jsonObj.getJSONObject(HAPStoryWizzardRequestDataNext.STEP), parseService));
+		out.setStepData((HAPStoryDesignMetadataStepWizard)HAPMetadataStep.parseDesignMetadata(jsonObj.getJSONObject(HAPStoryWizzardRequestDataNext.STEP), parseService));
 		
 //		out.setStepData((HAPStoryDesignMetadataStepWizard)parseService.parseEntityJSONExplicit(jsonObj.getJSONObject(HAPStoryWizzardRequestDataNext.STEP), HAPStoryDesignMetadataStepWizard.PARSABLEENTITYTYPE));
 		return out;

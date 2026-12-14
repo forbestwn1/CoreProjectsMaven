@@ -1,4 +1,4 @@
-package com.nosliw.tool.brush.design;
+package com.nosliw.core.application.common.design;
 
 import java.util.Map;
 
@@ -9,7 +9,7 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
 
-public class HAPStoryDesignMetadataStepInit extends HAPStoryDesignMetadataStep{
+public class HAPStoryDesignMetadataStepInit extends HAPMetadataStep{
 
 	public HAPStoryDesignMetadataStepInit() {
 		super(HAPConstantShared.STORYDESIGN_STEP_METADATATYPE_INIT);

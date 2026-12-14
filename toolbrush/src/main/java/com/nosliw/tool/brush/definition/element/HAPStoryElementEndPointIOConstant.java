@@ -10,12 +10,12 @@ import com.nosliw.common.serialization.HAPManagerSerialize;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 import com.nosliw.core.data.HAPData;
 import com.nosliw.core.data.HAPUtilityData;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
 import com.nosliw.tool.brush.definition.HAPStoryElementEndPointIO;
 import com.nosliw.tool.brush.definition.HAPStoryElementEndPointIOParser;
-import com.nosliw.tool.brush.definition.HAPStoryIdElementType;
 
 public class HAPStoryElementEndPointIOConstant extends HAPStoryElementEndPointIO{
 

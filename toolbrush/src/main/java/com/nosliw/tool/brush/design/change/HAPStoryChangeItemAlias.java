@@ -8,10 +8,11 @@ import com.nosliw.common.constant.HAPAttribute;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.definition.HAPStoryAlias;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
-public class HAPStoryChangeItemAlias extends HAPStoryChangeItem{
+public class HAPStoryChangeItemAlias extends HAPChangeItem{
 
 	@HAPAttribute
 	public static final String ALIAS = "alias";

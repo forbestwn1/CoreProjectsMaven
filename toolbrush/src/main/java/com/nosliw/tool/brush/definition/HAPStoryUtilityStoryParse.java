@@ -4,6 +4,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import com.nosliw.common.serialization.HAPServiceParseEntity;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 public class HAPStoryUtilityStoryParse {
 

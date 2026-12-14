@@ -9,6 +9,8 @@ import com.nosliw.core.application.common.datadefinition.HAPDataDefinition;
 import com.nosliw.core.application.common.datadefinition.HAPDataDefinitionWritable;
 import com.nosliw.core.application.common.datadefinition.HAPDefinitionParmRequest;
 import com.nosliw.core.application.common.datadefinition.HAPDefinitionParmResponse;
+import com.nosliw.core.application.common.design.HAPSessionChange;
+import com.nosliw.core.application.common.design.HAPStoryReferenceElement;
 import com.nosliw.core.application.common.interactive.HAPInteractiveResultTask;
 import com.nosliw.core.application.common.interactive.HAPInteractiveTask;
 import com.nosliw.tool.brush.definition.HAPStoryElementEndPointIO;
@@ -16,7 +18,6 @@ import com.nosliw.tool.brush.definition.HAPStoryElementWithConstant;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithDataExpression;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithEndPoint;
 import com.nosliw.tool.brush.definition.HAPStoryElementWithVariable;
-import com.nosliw.tool.brush.definition.HAPStoryReferenceElement;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementAccessoryCommand;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementAccessoryConstant;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementAccessoryDataExpression;
@@ -24,11 +25,12 @@ import com.nosliw.tool.brush.definition.element.HAPStoryElementAccessoryVariable
 import com.nosliw.tool.brush.definition.element.HAPStoryElementEndPointIOConstant;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementEndPointIODataExpression;
 import com.nosliw.tool.brush.definition.element.HAPStoryElementEndPointIOVariable;
-import com.nosliw.tool.brush.design.HAPStoryDesignSessionChange;
+import com.nosliw.tool.brush.design.HAPStorySessionChange;
 
 public class HAPStoryChangeUtility {
 
-	public static HAPStoryChangeItemElementNew buildNewAppendConstantChange(HAPStoryDesignSessionChange changeSession, HAPStoryReferenceElement parentRef, HAPDataBuild dataBuild, HAPEntityInfo entityInfo) {
+	public static HAPStoryChangeItemElementNew buildNewAppendConstantChange(HAPSessionChange changeSession1, HAPStoryReferenceElement parentRef, HAPDataBuild dataBuild, HAPEntityInfo entityInfo) {
+		HAPStorySessionChange changeSession = (HAPStorySessionChange)changeSession1;
 		
 		String dataBuildType = dataBuild.getExpressionChosen();
 		if(HAPConstantShared.DATABUILD_CHOSEN_CONSTANT.equals(dataBuildType)) {
@@ -60,7 +62,9 @@ public class HAPStoryChangeUtility {
 		
 	}
 	
-	public static HAPStoryChangeItemElementNew buildNewAppendVariableChange(HAPStoryDesignSessionChange changeSession, HAPStoryReferenceElement parentRef, HAPDataDefinitionWritable dataDefinition, HAPEntityInfo variableInfo) {
+	public static HAPStoryChangeItemElementNew buildNewAppendVariableChange(HAPSessionChange changeSession1, HAPStoryReferenceElement parentRef, HAPDataDefinitionWritable dataDefinition, HAPEntityInfo variableInfo) {
+		HAPStorySessionChange changeSession = (HAPStorySessionChange)changeSession1;
+
 		//new variable element
 		HAPStoryChangeItemElementNew newVariableChange = buildNewVariableChange(changeSession, dataDefinition, variableInfo, HAPConstantShared.IO_DIRECTION_BOTH);
 		
@@ -70,7 +74,9 @@ public class HAPStoryChangeUtility {
 		return newVariableChange;
 	}
 
-	public static HAPStoryChangeItemElementNew buildNewVariableChange(HAPStoryDesignSessionChange changeSession, HAPDataDefinition dataDefinition, HAPEntityInfo variableInfo, String ioDirection) {
+	public static HAPStoryChangeItemElementNew buildNewVariableChange(HAPSessionChange changeSession1, HAPDataDefinition dataDefinition, HAPEntityInfo variableInfo, String ioDirection) {
+		HAPStorySessionChange changeSession = (HAPStorySessionChange)changeSession1;
+
 		//variable element
 		HAPStoryElementAccessoryVariable variableEle = new HAPStoryElementAccessoryVariable(variableInfo);
 		HAPStoryChangeItemElementNew newVariableChange = changeSession.addChangeItemNew(variableEle);
@@ -84,7 +90,9 @@ public class HAPStoryChangeUtility {
 	}
 
 
-	public static HAPStoryChangeItemElementNew buildNewCommandChange(HAPStoryDesignSessionChange changeSession, HAPInteractiveTask taskInterface, HAPEntityInfo commandInfo) {
+	public static HAPStoryChangeItemElementNew buildNewCommandChange(HAPSessionChange changeSession1, HAPInteractiveTask taskInterface, HAPEntityInfo commandInfo) {
+		HAPStorySessionChange changeSession = (HAPStorySessionChange)changeSession1;
+
 		HAPStoryChangeItemElementNew newCommandChange = changeSession.addChangeItemNew(new HAPStoryElementAccessoryCommand(taskInterface, commandInfo));
 		
 		//build request end point in command

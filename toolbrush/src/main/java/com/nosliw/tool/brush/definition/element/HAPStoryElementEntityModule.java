@@ -7,9 +7,9 @@ import com.nosliw.common.path.HAPPath;
 import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
 import com.nosliw.tool.brush.definition.HAPStoryElementEntityComplex;
-import com.nosliw.tool.brush.definition.HAPStoryIdElementType;
 import com.nosliw.tool.brush.definition.HAPStoryParserElement;
 import com.nosliw.tool.brush.definition.HAPStoryUtilityElement;
 

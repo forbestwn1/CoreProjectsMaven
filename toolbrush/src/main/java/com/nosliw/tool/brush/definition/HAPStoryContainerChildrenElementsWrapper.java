@@ -9,6 +9,7 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 
 public class HAPStoryContainerChildrenElementsWrapper extends HAPStoryContainerChildrenElements{
 

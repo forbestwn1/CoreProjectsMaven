@@ -11,7 +11,7 @@ import com.nosliw.common.path.HAPPath;
 import com.nosliw.common.serialization.HAPManagerSerialize;
 import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
-import com.nosliw.tool.brush.definition.HAPStoryPath;
+import com.nosliw.core.application.common.design.HAPStoryPath;
 
 //data association between two collection of elements which is type of ElementWithEndPoint-
 public class HAPStoryDataAssociation extends HAPSerializableImp{

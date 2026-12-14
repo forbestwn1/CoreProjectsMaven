@@ -1,4 +1,4 @@
-package com.nosliw.tool.brush.design;
+package com.nosliw.core.application.common.design;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,10 +9,9 @@ import com.nosliw.common.constant.HAPEntityWithAttribute;
 import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPUtilityJson;
-import com.nosliw.tool.brush.design.change.HAPStoryChangeItem;
 
 @HAPEntityWithAttribute
-public class HAPStoryDesignStep extends HAPSerializableImp{
+public class HAPStep extends HAPSerializableImp{
 
 	@HAPAttribute
 	public static final String STEPTYPE = "stepType";
@@ -28,19 +27,19 @@ public class HAPStoryDesignStep extends HAPSerializableImp{
 	
 	private String m_stepType;
 	
-	private HAPStoryDesignMetadataStep m_metaData;
+	private HAPMetadataStep m_metaData;
 	
-	private List<HAPStoryChangeItem> m_requestChanges;
+	private List<HAPChangeItem> m_requestChanges;
 	
 	//store all changes
-	private List<HAPStoryChangeItem> m_allChanages;
+	private List<HAPChangeItem> m_allChanages;
 	
-	public HAPStoryDesignStep() {
-		this.m_requestChanges = new ArrayList<HAPStoryChangeItem>();
-		this.m_allChanages = new ArrayList<HAPStoryChangeItem>();
+	public HAPStep() {
+		this.m_requestChanges = new ArrayList<HAPChangeItem>();
+		this.m_allChanages = new ArrayList<HAPChangeItem>();
 	}
 	
-	public HAPStoryDesignStep(String stepType, HAPStoryDesignMetadataStep metaData) {
+	public HAPStep(String stepType, HAPMetadataStep metaData) {
 		this();
 		this.m_stepType = stepType;
 		this.m_metaData = metaData;
@@ -55,18 +54,18 @@ public class HAPStoryDesignStep extends HAPSerializableImp{
 	public String getStepType() {   return this.m_stepType;     }
 	public void setStepType(String type) {     this.m_stepType = type;       }
 	
-	public HAPStoryDesignMetadataStep getMetaData() {     return this.m_metaData;      }
-	public void setMetaData(HAPStoryDesignMetadataStep metaData) {    this.m_metaData = metaData;     }
+	public HAPMetadataStep getMetaData() {     return this.m_metaData;      }
+	public void setMetaData(HAPMetadataStep metaData) {    this.m_metaData = metaData;     }
 	
-	public void addRequestChange(HAPStoryChangeItem change) {    this.m_requestChanges.add(change);       }
-	public void addAllChange(HAPStoryChangeItem change) {    this.m_allChanages.add(change);       }
+	public void addRequestChange(HAPChangeItem change) {    this.m_requestChanges.add(change);       }
+	public void addAllChange(HAPChangeItem change) {    this.m_allChanages.add(change);       }
 	
-	public void addChanges(List<HAPStoryChangeItem> requestChanges, List<HAPStoryChangeItem> changes) {
+	public void addChanges(List<HAPChangeItem> requestChanges, List<HAPChangeItem> changes) {
 		this.m_allChanages.addAll(changes);
 		this.m_requestChanges.addAll(requestChanges);
 	}
 	
-    public List<HAPStoryChangeItem> getChanges() {    return this.m_allChanages;      }
+    public List<HAPChangeItem> getChanges() {    return this.m_allChanages;      }
 
 	@Override
 	protected void buildJsonMap(Map<String, String> jsonMap, Map<String, Class<?>> typeJsonMap){

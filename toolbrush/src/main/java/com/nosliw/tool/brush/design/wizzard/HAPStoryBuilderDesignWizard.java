@@ -6,14 +6,14 @@ import java.util.List;
 import org.json.JSONObject;
 
 import com.nosliw.common.serialization.HAPServiceParseEntity;
+import com.nosliw.core.application.common.design.HAPMetadataStep;
+import com.nosliw.core.application.common.design.HAPStoryDesignMetadataStepEnd;
 import com.nosliw.tool.brush.design.HAPStoryBuilder;
 import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponseBuild;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponseNew;
 import com.nosliw.tool.brush.design.HAPBrushDesign;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStepEnd;
 
 public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 
@@ -81,8 +81,8 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 	}
 	
 	@Override
-	public List<HAPStoryDesignMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
-		List<HAPStoryDesignMetadataStep> out = new ArrayList<HAPStoryDesignMetadataStep>();
+	public List<HAPMetadataStep> buildStepsInfo(HAPBrushDesign storyDesign){
+		List<HAPMetadataStep> out = new ArrayList<HAPMetadataStep>();
 		this.buildStepInfo(storyDesign, m_wizzardDef, out);
 		return out;
 	}
@@ -111,13 +111,13 @@ public abstract class HAPStoryBuilderDesignWizard implements HAPStoryBuilder{
 		return out;
 	}
 	
-	private void buildStepInfo(HAPBrushDesign storyDesign, HAPStoryWizzardDefinition m_wizzardDef, List<HAPStoryDesignMetadataStep> steInfos) {
+	private void buildStepInfo(HAPBrushDesign storyDesign, HAPStoryWizzardDefinition m_wizzardDef, List<HAPMetadataStep> steInfos) {
 		for(int i=0; i<m_wizzardDef.getStepsDefinition().size(); i++) {
 			steInfos.add(new HAPStoryDesignMetadataStepWizard(m_wizzardDef.getStepsDefinition().get(i)));
 		}
 		steInfos.add(new HAPStoryDesignMetadataStepEnd());
 		
-		List<HAPStoryDesignMetadataStep> existingStepInfos = storyDesign.getStepInfos();
+		List<HAPMetadataStep> existingStepInfos = storyDesign.getStepInfos();
 		for(int i=0; i<existingStepInfos.size(); i++) {
 			steInfos.set(i, existingStepInfos.get(i));
 		}

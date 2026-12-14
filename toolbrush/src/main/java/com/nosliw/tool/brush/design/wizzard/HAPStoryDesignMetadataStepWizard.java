@@ -12,11 +12,11 @@ import com.nosliw.common.serialization.HAPManagerSerialize;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.design.HAPStoryDesignMetadataStep;
-import com.nosliw.tool.brush.design.HAPStoryParserEntityMetadataStep;
+import com.nosliw.core.application.common.design.HAPMetadataStep;
+import com.nosliw.core.application.common.design.HAPStoryParserEntityMetadataStep;
 
 @HAPEntityWithAttribute
-public class HAPStoryDesignMetadataStepWizard extends HAPStoryDesignMetadataStep{
+public class HAPStoryDesignMetadataStepWizard extends HAPMetadataStep{
 
 	
 	@HAPAttribute

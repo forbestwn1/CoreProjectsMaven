@@ -11,12 +11,15 @@ import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.serialization.HAPUtilityJson;
 import com.nosliw.common.utils.HAPConstantShared;
-import com.nosliw.tool.brush.definition.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPChangeItem;
+import com.nosliw.core.application.common.design.HAPChangeItem__HAPEntityParsable;
+import com.nosliw.core.application.common.design.HAPElement;
+import com.nosliw.core.application.common.design.HAPStoryAlias;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
 import com.nosliw.tool.brush.definition.HAPStoryElement;
-import com.nosliw.tool.brush.definition.HAPStoryIdElement;
 import com.nosliw.tool.brush.definition.HAPStoryUtilityStoryParse;
 
-public class HAPStoryChangeItemElementNew extends HAPStoryChangeItem{
+public class HAPStoryChangeItemElementNew extends HAPChangeItem{
 
 	@HAPAttribute
 	public static final String ALIAS = "alias";
@@ -26,13 +29,13 @@ public class HAPStoryChangeItemElementNew extends HAPStoryChangeItem{
 
 	private HAPStoryAlias m_alias;
 	
-	private HAPStoryElement m_storyElement;
+	private HAPElement m_storyElement;
 	
 	public HAPStoryChangeItemElementNew() {
 		super(HAPConstantShared.STORYDESIGN_CHANGETYPE_ELEMENT_NEW);
 	}
 	
-	public HAPStoryChangeItemElementNew(HAPStoryElement storyElement, HAPStoryAlias alias) {
+	public HAPStoryChangeItemElementNew(HAPElement storyElement, HAPStoryAlias alias) {
 		this();
 		this.m_alias = alias;
 		this.m_storyElement = storyElement;
@@ -45,11 +48,11 @@ public class HAPStoryChangeItemElementNew extends HAPStoryChangeItem{
 	public HAPStoryAlias getAlias() {	return this.m_alias;	}
 	public void setAlias(HAPStoryAlias alias) {    this.m_alias = alias;     }
 
-	public HAPStoryElement getElement() {  return this.m_storyElement;  }
+	public HAPElement getElement() {  return this.m_storyElement;  }
 	
 	public HAPStoryIdElement getElementId() {     return this.m_storyElement.getElementId();      } 
 	
-	public void setElement(HAPStoryElement storyEle) {    this.m_storyElement = storyEle;     }
+	public void setElement(HAPElement storyEle) {    this.m_storyElement = storyEle;     }
 	
 	@Override
 	protected void buildJsonMap(Map<String, String> jsonMap, Map<String, Class<?>> typeJsonMap){
@@ -60,7 +63,7 @@ public class HAPStoryChangeItemElementNew extends HAPStoryChangeItem{
 }
 
 @Component
-class HAPStoryChangeItemNew_HAPEntityParsable extends HAPStoryChangeItem__HAPEntityParsable{
+class HAPStoryChangeItemNew_HAPEntityParsable extends HAPChangeItem__HAPEntityParsable{
 
 	@Override
 	public String getSubName() {    return HAPConstantShared.STORYDESIGN_CHANGETYPE_ELEMENT_NEW;   }

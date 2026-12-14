@@ -10,8 +10,8 @@ import com.nosliw.common.serialization.HAPEntityParsable;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPConstantShared;
+import com.nosliw.core.application.common.design.HAPStoryPath;
 import com.nosliw.tool.brush.definition.HAPStoryParserRunnableTask;
-import com.nosliw.tool.brush.definition.HAPStoryPath;
 import com.nosliw.tool.brush.definition.HAPStoryRunnableTask;
 
 public class HAPStoryRunnableCommand extends HAPStoryRunnableTask{

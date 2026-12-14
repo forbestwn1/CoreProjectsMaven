@@ -4,47 +4,31 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import com.nosliw.common.constant.HAPAttribute;
 import com.nosliw.common.constant.HAPEntityWithAttribute;
 import com.nosliw.common.path.HAPPath;
-import com.nosliw.common.serialization.HAPEntityParsable;
-import com.nosliw.common.serialization.HAPSerializableImp;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.utils.HAPConstantShared;
 import com.nosliw.common.utils.HAPUtilityBasic;
+import com.nosliw.core.application.common.design.HAPElement;
+import com.nosliw.core.application.common.design.HAPStoryIdElement;
+import com.nosliw.core.application.common.design.HAPStoryIdElementType;
 
 //root class for all element
 @HAPEntityWithAttribute
-public abstract class HAPStoryElement extends HAPSerializableImp implements HAPEntityParsable{
+public abstract class HAPStoryElement extends HAPElement{
 
 	public static final String PARSABLEENTITYDOMAIN = "story.definition.element";
 	
 	public static final String SEG_ELEMENT = "__element__";
 	
-	@HAPAttribute
-	public static final String ELEMENTID = "elementId";
-	
-	@HAPAttribute
-	public static final String ELEMENTTYPE = "elementType";
-
 	public static final String CHILDREN = "children";
-	
-	private HAPStoryIdElement m_id;
-	
-	private HAPStoryIdElementType m_elementType; 
 	
 	private HAPStoryContainerChildrenElementsAttributes m_children;
 	
 	public HAPStoryElement(HAPStoryIdElementType elementType) {
+		super(elementType);
 		this.m_children = new HAPStoryContainerChildrenElementsAttributes();
-		this.m_elementType = elementType;
 	}
-	
-	public HAPStoryIdElement getElementId() {	return this.m_id;	}
-	public void setElementId(HAPStoryIdElement elementId) {    this.m_id = elementId;       }
-	
-	public HAPStoryIdElementType getElementType() {     return this.m_elementType;       }
-	protected void setElementType(HAPStoryIdElementType elementType) {    this.m_elementType = elementType;     }
 	
 	public HAPStoryContainerChildrenElementsAttributes getChildren() {		return this.m_children;	   }
 	public void setChildren(HAPStoryContainerChildrenElementsAttributes children) {     this.m_children = children;      }
@@ -136,10 +120,10 @@ public abstract class HAPStoryElement extends HAPSerializableImp implements HAPE
 	}
 
 	protected void cloneToStoryElement(HAPStoryElement storyEle) {
-		if(this.m_id!=null) {
-			storyEle.setElementId((HAPStoryIdElement)m_id.cloneElementReference());
+		if(this.getElementId()!=null) {
+			storyEle.setElementId((HAPStoryIdElement)this.getElementId().cloneElementReference());
 		}
-		storyEle.setElementType(this.m_elementType);
+		storyEle.setElementType(this.getElementType());
 	}
 	
 	abstract public HAPStoryElement cloneStoryElement();
@@ -152,10 +136,6 @@ public abstract class HAPStoryElement extends HAPSerializableImp implements HAPE
 	@Override
 	protected void buildJsonMap(Map<String, String> jsonMap, Map<String, Class<?>> typeJsonMap){
 		super.buildJsonMap(jsonMap, typeJsonMap);
-		jsonMap.put(ELEMENTTYPE, this.m_elementType.getKey());
-		if(this.m_id!=null) {
-			jsonMap.put(ELEMENTID, this.m_id.getKey());
-		}
 		jsonMap.put(CHILDREN, this.m_children.toStringValue(HAPSerializationFormat.JSON));
 	}
 	
