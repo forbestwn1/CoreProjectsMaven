@@ -19,9 +19,6 @@ public class HAPStoryDesignUtilityExport {
 			List<Path> children = HAPUtilityFileNio.getChildrenSortedByName(dir);
 			out = HAPStoryDesignUtilityParse.parseStoryDesign(HAPUtilityFileNio.readFile(children.get(children.size()-1)), entityParseService, changeMan);
 		}
-		else {
-			throw new RuntimeException();
-		}
 		return out;
 	}
 	

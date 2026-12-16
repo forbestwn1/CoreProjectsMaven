@@ -42,6 +42,7 @@ export const designReducer = (state = initialState, action) => {
     case DESIGN_ACTIONS.UPDATE_DESIGN_GLOBAL:
       return {
         ...state,
+        designId: action.payload.designId,
         steps: action.payload.steps,
         isStepDirty : stateUtility.buildCleanStepDirty(action.payload.steps),
         currentStepUI : action.payload.currentStep,
@@ -87,9 +88,10 @@ export const updateDesignLocal = (steps) => ({
   payload: steps,
 });
 
-export const updateDesignGlobal = (steps, currentStep) => ({
+export const updateDesignGlobal = (designId, steps, currentStep) => ({
   type: DESIGN_ACTIONS.UPDATE_DESIGN_GLOBAL,
   payload: {
+    designId,
     steps,
     currentStep,
   },

@@ -18,6 +18,11 @@ export const newDesignService = function(payload = {}, config = {}){
 	return axios.post(url, payload, config);
 };
 
+export const getDesignService = function(designId){
+	const url = getStoryBaseUrl() + "design/build/" + designId.brickTypeId.brickType + "/" + designId.brickTypeId.version + "/" + designId.id;
+	return axios.get(url);
+};
+
 export const getDataSourcesService = function(payload = {}, config = {}){
 	const url = getStoryBaseUrl() + "design/datasource";
 	return axios.post(url, payload, config);

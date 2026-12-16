@@ -33,9 +33,9 @@ import com.nosliw.core.application.common.standalone.HAPStandaloneResponse;
 import com.nosliw.core.application.entity.datasource.HAPServiceDataSource;
 import com.nosliw.core.configure.global.HAPConfigureGlobalApplication;
 import com.nosliw.core.runtime.HAPRuntimeManager;
+import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryBuilderRequest;
 import com.nosliw.tool.brush.design.HAPStoryBuilderResponse;
-import com.nosliw.tool.brush.design.HAPBrushDesign;
 import com.nosliw.tool.brush.design.HAPStoryManagerDesign;
 import com.nosliw.tool.brush.design.standalone.HAPStoryManagerStandalone;
 import com.nosliw.tool.brush.service.HAPConfigureStoryDataSource;
@@ -98,13 +98,16 @@ public class HAPAPIBrush {
 		return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
 	}	
 
-	@GetMapping("/design/build/{}")
-    public String getDesignBuild(@PathVariable String id) {
-		logEndpoint("/design/build", "get id=" + id);
-		HAPBrushDesign storyDesign = m_designManager.getDesign(new HAPIdBrick(id));
-		HAPStoryBuilderResponse buildResponse = this.createResponseBuild(storyDesign);
+	@GetMapping("/design/build/{brickType}/{brickVersion}/{id}")
+    public String getDesignBuild(@PathVariable String brickType, @PathVariable String brickVersion, @PathVariable String id) {
+		logEndpoint("/design/build/{brickType}/{brickVersion}/{id}", "brickType=" + brickType + ", brickVersion=" + brickVersion + ", id=" + id);
+		HAPBrushDesign storyDesign = m_designManager.getDesign(buildBrickId(brickType, brickVersion, id));
+		HAPStoryBuilderResponse buildResponse = null;
+		if(storyDesign!=null) {
+			buildResponse = this.createResponseBuild(storyDesign);
+		}
 		HAPServiceData out = HAPServiceData.createSuccessData(buildResponse);
-		logEndpointResult("/design/build", "get Success", out);
+		logEndpointResult("/bundle/{brickType}/{brickVersion}/{id}", "Success", out);
 		return HAPUtilityJson.formatJson(out.toStringValue(HAPSerializationFormat.JSON_FULL));
 	}	
 	

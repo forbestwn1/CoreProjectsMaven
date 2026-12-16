@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Design from './Design';
 import { isGlobalLoading, subscribeToGlobalLoading } from './globalLoading';
 import ErrorMessagePopup from './ErrorMessagePopup';
@@ -47,7 +48,11 @@ export default function App() {
         <div className="app-shell">
             <GlobalLoadingSpinner />
             <GlobalErrorPopup />
-            <Design />
+            <BrowserRouter>
+                <Routes>
+                    <Route path="*" element={<Design />} />
+                </Routes>
+            </BrowserRouter>
         </div>
     );
 }

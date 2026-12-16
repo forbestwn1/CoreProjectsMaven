@@ -4,6 +4,35 @@ import { designReducer, initialState, newDesign, updateDesignGlobal, nextStep, l
 import { setGlobalLoading } from './globalLoading'
 import { setGlobalError } from './globalError'
 
+
+export const commonUtility = function () {
+
+    var loc_out = {
+
+        buildDesignIdKey : function(designId){
+            if(designId!=undefined){
+              const parts = [designId.division, designId.brickTypeId.brickType, designId.brickTypeId.version, designId.id];
+              return parts.join("_");
+            }
+        },
+
+        parsDesignIdKey : function(designKey){
+            const parts = designKey.split("_");
+            return {
+                division : parts[0],
+                brickTypeId : {
+                    brickType : parts[1],
+                    version : parts[2]
+                },
+                id : parts[3]
+            };
+        }
+    };
+
+    return loc_out;
+
+}();
+
 export const naviationUtility = function () {
 
     var loc_out = {
@@ -37,7 +66,7 @@ export const naviationUtility = function () {
                         var buildResponse = response.data.data;
                         var steps = buildResponse[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_STEPINFO];
                         var currentStepIndex = buildResponse[node_COMMONATRIBUTECONSTANT.STORYBUILDERRESPONSE_CURRENTSTEP];
-                        designDispatch(updateDesignGlobal(steps, currentStepIndex));
+                        designDispatch(updateDesignGlobal(designState.designId, steps, currentStepIndex));
                     })
                     .catch((error) => {
                         console.error(JSON.stringify(error));
