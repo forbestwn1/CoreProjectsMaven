@@ -1,6 +1,9 @@
 package com.nosliw.core.application.entity.datasource;
 
 import java.io.InputStream;
+import java.net.URI;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,12 +15,63 @@ import com.nosliw.common.info.HAPUtilityEntityInfo;
 import com.nosliw.common.serialization.HAPSerializationFormat;
 import com.nosliw.common.serialization.HAPServiceParseEntity;
 import com.nosliw.common.utils.HAPUtilityFile;
+import com.nosliw.common.utils.HAPUtilityFileNio;
 import com.nosliw.core.application.common.datasource.HAPProviderService;
 import com.nosliw.core.application.common.datasource.HAPServiceProfile;
 
 public class HAPImporterDataSourceDefinition {
 
-	public static List<HAPInfoService> loadDataSourceDefinition(HAPServiceParseEntity entityParseService) {
+	public static List<HAPInfoService> loadDataSourceDefinition(HAPServiceParseEntity entityParseService, String path) {
+		List<HAPInfoService> out = new ArrayList<HAPInfoService>();
+
+		Path dataSourceRoot = Paths.get(URI.create(path));
+		if(!HAPUtilityFileNio.isPathExists(dataSourceRoot) || !HAPUtilityFileNio.isDictory(dataSourceRoot)) {
+			return out;
+		}
+
+		for(Path dataSourceFolder : HAPUtilityFileNio.getChildrenSortedByName(dataSourceRoot)) {
+			if(!HAPUtilityFileNio.isDictory(dataSourceFolder)) {
+				continue;
+			}
+
+			Path serviceJsonFile = dataSourceFolder.resolve("service.json");
+			if(!HAPUtilityFileNio.isFile(serviceJsonFile)) {
+				continue;
+			}
+
+			try {
+				String content = HAPUtilityFileNio.readFile(serviceJsonFile);
+				if(content == null) {
+					continue;
+				}
+
+				JSONArray serviceDefArray = new JSONArray(content);
+				for(int i = 0; i < serviceDefArray.length(); i++) {
+					JSONObject serviceDefJson = serviceDefArray.getJSONObject(i);
+					if(HAPUtilityEntityInfo.isEnabled(serviceDefJson)) {
+						JSONObject profileJsonObj = serviceDefJson.optJSONObject(HAPInfoService.PROFILE);
+						if(HAPUtilityEntityInfo.isEnabled(profileJsonObj)) {
+							HAPServiceProfile serviceProfile = HAPServiceProfile.parse(profileJsonObj, entityParseService);
+
+							JSONObject runtimeJsonObj = serviceDefJson.optJSONObject(HAPInfoService.RUNTIME);
+							HAPInfoServiceRuntime serviceRuntime = new HAPInfoServiceRuntime();
+							serviceRuntime.buildObject(runtimeJsonObj, HAPSerializationFormat.JSON);
+
+							out.add(new HAPInfoService(serviceProfile, serviceRuntime));
+						}
+					}
+				}
+			}
+			catch(Throwable e) {
+				e.printStackTrace();
+			}
+		}
+
+		return out;
+	}
+
+	
+	public static List<HAPInfoService> loadDataSourceDefinition1(HAPServiceParseEntity entityParseService) {
 		List<HAPInfoService> out = new ArrayList<HAPInfoService>();
 
 		/*

@@ -35,6 +35,9 @@ public class HAPManagerService{
 	@Autowired
 	private HAPServiceParseEntity m_entityParseService;
 	
+	@Autowired
+	private HAPConfigureDataSourceApp m_dataSourceConfigure;
+	
 	public HAPManagerService(){
 //		this.m_servicesInfo = new LinkedHashMap<String, HAPInfoService>();
 		this.m_serviceInstances = new LinkedHashMap<String, HAPInstanceService>();
@@ -83,7 +86,7 @@ public class HAPManagerService{
 	private Map<String, HAPInfoService> getAllServicesInfo(){
 		if(this.m_servicesInfo==null) {
 			this.m_servicesInfo = new LinkedHashMap<String, HAPInfoService>();
-			List<HAPInfoService> defs = HAPImporterDataSourceDefinition.loadDataSourceDefinition(this.m_entityParseService);
+			List<HAPInfoService> defs = HAPImporterDataSourceDefinition.loadDataSourceDefinition(this.m_entityParseService, this.m_dataSourceConfigure.getPath());
 			for(HAPInfoService def : defs) {
 				this.registerServiceInfo(def);
 			}
